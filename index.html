@@ -4,11 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>ゆいつむ工房｜家族の車中泊・旅行・暮らしを彩るWebアプリ＆絵本スタジオ</title>
+  <!-- ★ここにGoogle Search Consoleの確認タグ（<meta name="google-site-verification" content="..." />）を貼り戻してください -->
+
   <meta name="description" content="ゆいつむ工房の公式サイト。車中泊AIしおりアプリ『VANTRIP』、旅行プランナー『TRIPNOTE』、スクラップブック作成『TRIP LOGUE』『CLIP NOTE』、創作絵本『ころまる』や車中泊DIY・旅行記noteを公開しています。">
   <meta name="keywords" content="ゆいつむ工房,VANTRIP,ヴァントリップ,TRIPNOTE,トリップノート,TRIP LOGUE,トリップローグ,CLIP NOTE,クリップノート,ころまる,車中泊,旅行しおり,家族旅行">
   <link rel="canonical" href="https://yuitumukoubou-7x7q.vercel.app/">
 
-  <!-- アイコン・スマホホーム画面保存設定（profile.png があれば使用、なければ icon.png） -->
+  <!-- アイコン・スマホホーム画面保存設定（直下の profile.png を使用） -->
   <link rel="icon" type="image/png" href="https://yuitumukoubou-7x7q.vercel.app/profile.png">
   <link rel="apple-touch-icon" sizes="180x180" href="https://yuitumukoubou-7x7q.vercel.app/profile.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,14 +18,15 @@
   <meta name="theme-color" content="#faf7f2">
 
   <!-- Google Analytics 4 -->
- <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N9LRL2P7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T4SWZF237Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T4SWZF237Y');
+  </script>
 
-  <!-- 改善②：OGP設定（ポータルサイト専用の portal-ogp.png に変更） -->
+  <!-- OGP設定（直下の portal-ogp.png を使用） -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="ゆいつむ工房｜車中泊・旅行・暮らしのWebアプリ＆絵本スタジオ">
   <meta property="og:description" content="車中泊AIプランナー『VANTRIP』や旅行しおり『TRIPNOTE』、動くアルバム『TRIP LOGUE』『CLIP NOTE』、絵本『ころまる』、車中泊体験記noteをお届けする公式サイト。">
@@ -114,15 +117,23 @@
       --bg-linen: #faf7f2;
       --text-main: #2c2520;
     }
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       font-family: 'Noto Sans JP', 'M PLUS Rounded 1c', sans-serif;
       background-color: var(--bg-linen);
       color: var(--text-main);
       -webkit-tap-highlight-color: transparent;
+      overflow-wrap: break-word;
     }
     .font-serif-jp { font-family: 'Kiwi Maru', serif; }
     .font-en { font-family: 'Plus Jakarta Sans', sans-serif; }
     .font-editorial { font-family: 'Cormorant Garamond', serif; }
+    .jp-phrase {
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
 
     /* アプリアイコンの丸角（iOS風） */
     .ios-app-icon {
@@ -177,13 +188,13 @@
 <body class="min-h-screen pb-28 selection:bg-amber-200/60">
 
   <!-- ⚠️ Instagram・LINE等のアプリ内ブラウザから開かれた際の優しい案内バー -->
-  <div id="inAppBrowserNotice" class="hidden bg-[#385a43] text-amber-50 px-3.5 py-2 text-center text-[11px] font-bold sticky top-0 z-[70] shadow-sm">
-    💡 Instagram等のアプリ内からご覧の方へ：右上の「<b>…</b>」や「<b>↗</b>」から<b>「ブラウザで開く」</b>を選ぶと、しおりの保存が消えず快適に使えます✨
+  <div id="inAppBrowserNotice" class="hidden bg-[#385a43] text-amber-50 px-3.5 py-2 text-center text-[11px] font-bold sticky top-0 z-[70] shadow-sm jp-phrase">
+    💡 Instagram等からご覧の方へ：右上の「<b>…</b>」や「<b>↗</b>」から<b>「ブラウザで開く」</b>を選ぶと、しおりの保存が消えず快適に使えます✨
   </div>
 
   <div id="toast"></div>
 
-  <!-- 🌿 改善①：上部ヘッダー（左の緑🚐マークを廃止し、スマホでも絶対に改行されない1行レイアウト） -->
+  <!-- 🌿 上部ヘッダー（スマホでも改行ゼロの1行レイアウト） -->
   <header class="bg-[#faf7f2]/95 backdrop-blur-md sticky top-0 z-50 border-b border-[#e5dacb]">
     <div class="max-w-3xl mx-auto px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2">
       <a href="#top" class="min-w-0 shrink-0 group">
@@ -209,31 +220,31 @@
     <!-- ========================================== -->
     <section class="rounded-3xl overflow-hidden shadow-md border border-[#e5dacb] bg-white">
       <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] bg-gradient-to-br from-[#e9dfd1] via-[#f5efe6] to-[#d8e2dc] overflow-hidden flex items-center justify-center">
-        <img src="hero.jpg" alt="ゆいつむ工房 メインビジュアル" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('heroDummyArt').classList.remove('hidden');">
+        <img src="images/common/hero.jpg" alt="ゆいつむ工房 メインビジュアル" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('heroDummyArt').classList.remove('hidden');">
         
         <div id="heroDummyArt" class="hidden inset-0 w-full h-full flex flex-col items-center justify-center p-6 text-center relative overflow-hidden bg-gradient-to-br from-[#f3ebe1] via-[#faf6f0] to-[#e3ece6]">
           <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-amber-200/35 blur-2xl pointer-events-none"></div>
           <div class="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-emerald-200/30 blur-2xl pointer-events-none"></div>
           <span class="font-editorial italic text-xs sm:text-sm tracking-[0.25em] text-[#8c6b53] mb-1">Weekend Vanlife, Travel & Family Memories</span>
-          <h1 class="font-serif-jp text-lg sm:text-2xl font-bold text-[#2c2520] leading-snug max-w-lg">
+          <h1 class="font-serif-jp text-lg sm:text-2xl font-bold text-[#2c2520] leading-snug max-w-lg jp-phrase">
             家族の「どこ行く？」「楽しかったね！」を、<br class="hidden sm:inline">もっと身軽に、もっと特別に。
           </h1>
           <div class="mt-3 flex items-center gap-2 text-lg sm:text-xl bg-white/80 backdrop-blur-xs px-4 py-1.5 rounded-full border border-[#dfd3c3] shadow-2xs">
             <span>🚐</span><span>✈️</span><span>📖</span><span>☕</span><span>🐶</span>
           </div>
-          <span class="absolute bottom-2 right-3 text-[9px] text-stone-400 font-mono">※ hero.jpg を追加するとここに表示されます</span>
         </div>
       </div>
 
       <div class="p-4 sm:p-5 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
         <div class="flex items-start sm:items-center gap-3.5">
+          <!-- profile.png は他アプリからも直接参照されるためリポジトリ直下維持 -->
           <img src="profile.png" alt="ゆいつむ工房" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-[#e5dacb] shrink-0 bg-[#f5efe6]" onerror="this.onerror=null; this.src='https://vantrip-gamma.vercel.app/icon.png';">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="font-bold text-sm sm:text-base text-[#2c2520]">ゆいつむ工房</span>
-              <span class="text-[10px] bg-[#efe9df] text-[#6e5644] px-2 py-0.5 rounded-full font-bold">2児のママ・個人開発スタジオ</span>
+              <span class="text-[10px] bg-[#efe9df] text-[#6e5644] px-2 py-0.5 rounded-full font-bold whitespace-nowrap">2児のママ・個人開発スタジオ</span>
             </div>
-            <p class="text-xs text-stone-600 leading-relaxed">
+            <p class="text-xs text-stone-600 leading-relaxed jp-phrase">
               週末の家族での車中泊にドハマりし、「旅行の下調べや思い出整理をもっとラクに楽しくしたい！」という思いから、自分で使いたいWebアプリや絵本を作って公開しています🚗✨
             </p>
           </div>
@@ -242,85 +253,84 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- ⚡ 2. QUICK ACCESS（改善④・⑤・⑦：独立した背景色ボックス＋特大アイコン＋文言変更） -->
+    <!-- ⚡ 2. QUICK ACCESS（スマホで途切れない簡潔コピー＋特大アイコン） -->
     <!-- ========================================== -->
     <section class="bg-[#efe9df]/90 rounded-3xl p-4 sm:p-5 border border-[#dcd0be] shadow-xs space-y-3">
-      <div class="flex items-center justify-between px-1">
-        <div class="flex items-center gap-2">
-          <span class="bg-[#2c2520] text-[#faf7f2] font-en text-[10px] font-extrabold px-2.5 py-0.5 rounded-full tracking-wider uppercase">QUICK ACCESS</span>
-          <h2 class="text-xs sm:text-sm font-black text-[#2c2520]">目的からすぐ開く</h2>
+      <div class="flex items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="bg-[#2c2520] text-[#faf7f2] font-en text-[10px] font-extrabold px-2.5 py-0.5 rounded-full tracking-wider uppercase shrink-0">QUICK ACCESS</span>
+          <h2 class="text-xs sm:text-sm font-black text-[#2c2520] whitespace-nowrap">目的からすぐ開く</h2>
         </div>
-        <span class="text-[10px] text-[#6e5644] font-bold">タップで移動します ▼</span>
+        <span class="text-[10px] text-[#6e5644] font-bold whitespace-nowrap shrink-0">タップで移動 ▼</span>
       </div>
 
-      <!-- 改善④：カードサイズは変えず、内部のアイコンを w-14 h-14 (56px) に大きく表示 -->
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5">
         
-        <!-- ① VANTRIP（改善⑤：車中泊プランを自動作成） -->
-        <a href="#app-vantrip" class="studio-card bg-white hover:bg-emerald-50/50 p-2 rounded-2xl border border-[#e0d5c5] shadow-2xs flex items-center gap-2.5">
-          <img src="https://vantrip-gamma.vercel.app/icon.png" alt="VANTRIP" class="w-14 h-14 ios-app-icon object-cover shrink-0 bg-[#2b4c2b]">
-          <div class="min-w-0 flex-1 pr-0.5">
-            <span class="text-[9px] font-bold text-emerald-800 bg-emerald-100/90 px-1.5 py-0.2 rounded-full inline-block">車中泊しおり</span>
+        <!-- ① VANTRIP -->
+        <a href="#app-vantrip" class="studio-card bg-white hover:bg-emerald-50/50 p-2 rounded-2xl border border-[#e0d5c5] shadow-2xs flex items-center gap-2">
+          <img src="https://vantrip-gamma.vercel.app/icon.png?v=3" alt="VANTRIP" class="w-13 h-13 sm:w-14 sm:h-14 ios-app-icon object-cover shrink-0 bg-[#2b4c2b]" style="width: 52px; height: 52px;">
+          <div class="min-w-0 flex-1">
+            <span class="text-[9px] font-bold text-emerald-800 bg-emerald-100/90 px-1.5 py-0.2 rounded-full inline-block whitespace-nowrap">車中泊しおり</span>
             <div class="font-en font-extrabold text-xs sm:text-sm text-[#2c2520] truncate mt-0.5">VANTRIP</div>
-            <span class="text-[10px] text-stone-600 font-medium block truncate">車中泊プランを自動作成</span>
+            <span class="text-[10px] text-stone-600 font-medium block truncate">車中泊をAI自動計画</span>
           </div>
         </a>
 
-        <!-- ② TRIPNOTE（改善⑤：旅行プランを自動作成） -->
-        <a href="#app-tripnote" class="studio-card bg-white hover:bg-sky-50/50 p-2 rounded-2xl border border-[#e0d5c5] shadow-2xs flex items-center gap-2.5">
-          <img src="https://tripnote-gold.vercel.app/icon.png" alt="TRIPNOTE" class="w-14 h-14 ios-app-icon object-cover shrink-0 bg-[#1e3a8a]">
-          <div class="min-w-0 flex-1 pr-0.5">
-            <span class="text-[9px] font-bold text-sky-800 bg-sky-100/90 px-1.5 py-0.2 rounded-full inline-block">旅行しおり</span>
+        <!-- ② TRIPNOTE -->
+        <a href="#app-tripnote" class="studio-card bg-white hover:bg-sky-50/50 p-2 rounded-2xl border border-[#e0d5c5] shadow-2xs flex items-center gap-2">
+          <img src="https://tripnote-gold.vercel.app/icon.png?v=3" alt="TRIPNOTE" class="w-13 h-13 sm:w-14 sm:h-14 ios-app-icon object-cover shrink-0 bg-[#1e3a8a]" style="width: 52px; height: 52px;">
+          <div class="min-w-0 flex-1">
+            <span class="text-[9px] font-bold text-sky-800 bg-sky-100/90 px-1.5 py-0.2 rounded-full inline-block whitespace-nowrap">旅行しおり</span>
             <div class="font-en font-extrabold text-xs sm:text-sm text-[#2c2520] truncate mt-0.5">TRIPNOTE</div>
-            <span class="text-[10px] text-stone-600 font-medium block truncate">旅行プランを自動作成</span>
+            <span class="text-[10px] text-stone-600 font-medium block truncate">旅行計画をAI自動作成</span>
           </div>
         </a>
 
         <!-- ③ TRIP LOGUE -->
-        <a href="#app-triplogue" class="studio-card bg-white hover:bg-amber-50/50 p-2 rounded-2xl border border-[#e0d5c5] shadow-2xs flex items-center gap-2.5">
-          <img src="https://trip-logue.vercel.app/icon.png" alt="TRIP LOGUE" class="w-14 h-14 ios-app-icon object-cover shrink-0 bg-[#2c221e]">
-          <div class="min-w-0 flex-1 pr-0.5">
-            <span class="text-[9px] font-bold text-amber-900 bg-amber-100/90 px-1.5 py-0.2 rounded-full inline-block">旅のアルバム</span>
+        <a href="#app-triplogue" class="studio-card bg-white hover:bg-slate-50 p-2 rounded-2xl border border-[#e0d5c5] shadow-2xs flex items-center gap-2">
+          <img src="https://trip-logue.vercel.app/icon.png?v=2" alt="TRIP LOGUE" class="w-13 h-13 sm:w-14 sm:h-14 ios-app-icon object-cover shrink-0 bg-[#182638]" style="width: 52px; height: 52px;">
+          <div class="min-w-0 flex-1">
+            <span class="text-[9px] font-bold text-[#182638] bg-[#f3ead8] px-1.5 py-0.2 rounded-full inline-block whitespace-nowrap">旅のアルバム</span>
             <div class="font-en font-extrabold text-xs sm:text-sm text-[#2c2520] truncate mt-0.5">TRIP LOGUE</div>
-            <span class="text-[10px] text-stone-600 font-medium block truncate">写真と動画で旅行記に</span>
+            <span class="text-[10px] text-stone-600 font-medium block truncate">写真・動画で旅行記に</span>
           </div>
         </a>
 
-        <!-- ④ CLIP NOTE（改善⑤：写真と動画でスクラップブックに） -->
-        <a href="#app-clipnote" class="studio-card bg-white hover:bg-orange-50/50 p-2 rounded-2xl border border-[#e0d5c5] shadow-2xs flex items-center gap-2.5">
-          <img src="https://clip-note-hazel.vercel.app/icon.png" alt="CLIP NOTE" class="w-14 h-14 ios-app-icon object-cover shrink-0 bg-[#8c5a3c]" onerror="this.onerror=null; this.src='https://trip-logue.vercel.app/icon.png';">
-          <div class="min-w-0 flex-1 pr-0.5">
-            <span class="text-[9px] font-bold text-orange-900 bg-orange-100/90 px-1.5 py-0.2 rounded-full inline-block">日常・趣味ログ</span>
+        <!-- ④ CLIP NOTE -->
+        <a href="#app-clipnote" class="studio-card bg-white hover:bg-pink-50/40 p-2 rounded-2xl border border-[#e0d5c5] shadow-2xs flex items-center gap-2">
+          <img src="https://clip-note-hazel.vercel.app/icon.png?v=2" alt="CLIP NOTE" class="w-13 h-13 sm:w-14 sm:h-14 ios-app-icon object-cover shrink-0 bg-[#ff5e84]" style="width: 52px; height: 52px;" onerror="this.onerror=null; this.src='https://trip-logue.vercel.app/icon.png';">
+          <div class="min-w-0 flex-1">
+            <span class="text-[9px] font-bold text-pink-700 bg-pink-100/90 px-1.5 py-0.2 rounded-full inline-block whitespace-nowrap">日常・趣味ログ</span>
             <div class="font-en font-extrabold text-xs sm:text-sm text-[#2c2520] truncate mt-0.5">CLIP NOTE</div>
-            <span class="text-[9.5px] sm:text-[10px] text-stone-600 font-medium block truncate tracking-tighter">写真と動画でスクラップブックに</span>
+            <span class="text-[10px] text-stone-600 font-medium block truncate">日常をアルバム＆動画に</span>
           </div>
         </a>
 
-        <!-- ⑤ 公式note（質問①-1・改善⑦：note-icon.png をアップロードすると自動で公式アイコン画像に切り替わります） -->
-        <a href="#section-note" class="studio-card bg-white hover:bg-teal-50/50 p-2 rounded-2xl border border-[#e0d5c5] shadow-2xs flex items-center gap-2.5">
-          <div class="w-14 h-14 ios-app-icon overflow-hidden shrink-0 bg-white border border-stone-200 flex items-center justify-center">
-            <img src="note-icon.png" alt="note" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+        <!-- ⑤ 公式note -->
+        <a href="#section-note" class="studio-card bg-white hover:bg-teal-50/50 p-2 rounded-2xl border border-[#e0d5c5] shadow-2xs flex items-center gap-2">
+          <div class="ios-app-icon overflow-hidden shrink-0 bg-white border border-stone-200 flex items-center justify-center" style="width: 52px; height: 52px;">
+            <img src="images/common/note-icon.png" alt="note" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
             <div class="hidden w-full h-full bg-[#41C9B4] text-white flex flex-col items-center justify-center font-en font-black leading-none">
               <span class="text-xs tracking-tight">note</span>
             </div>
           </div>
-          <div class="min-w-0 flex-1 pr-0.5">
-            <span class="text-[9px] font-bold text-teal-900 bg-teal-100/90 px-1.5 py-0.2 rounded-full inline-block">リアル体験記</span>
+          <div class="min-w-0 flex-1">
+            <span class="text-[9px] font-bold text-teal-900 bg-teal-100/90 px-1.5 py-0.2 rounded-full inline-block whitespace-nowrap">体験記・DIY</span>
             <div class="font-bold text-xs sm:text-sm text-[#2c2520] truncate mt-0.5">公式 note</div>
-            <span class="text-[10px] text-stone-600 font-medium block truncate">車中泊レポ・DIY記事</span>
+            <span class="text-[10px] text-stone-600 font-medium block truncate">車中泊レポ・アプリ解説</span>
           </div>
         </a>
 
-        <!-- ⑥ 絵本ころまる（改善④：koromaru-book.jpg と同じ画像を表示） -->
-        <a href="#section-koromaru" class="studio-card bg-white hover:bg-rose-50/50 p-2 rounded-2xl border border-[#e0d5c5] shadow-2xs flex items-center gap-2.5">
-          <div class="w-14 h-14 ios-app-icon overflow-hidden shrink-0 bg-[#f7ede0] border border-[#e6d3bc] flex items-center justify-center">
-            <img src="koromaru-book.jpg" alt="絵本ころまる" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+        <!-- ⑥ 絵本ころまる -->
+        <a href="#section-koromaru" class="studio-card bg-white hover:bg-rose-50/50 p-2 rounded-2xl border border-[#e0d5c5] shadow-2xs flex items-center gap-2">
+          <div class="ios-app-icon overflow-hidden shrink-0 bg-[#f7ede0] border border-[#e6d3bc] flex items-center justify-center" style="width: 52px; height: 52px;">
+            <img src="images/common/koromaru-book.jpg" alt="絵本ころまる" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
             <span class="hidden text-2xl">📕</span>
           </div>
-          <div class="min-w-0 flex-1 pr-0.5">
-            <span class="text-[9px] font-bold text-rose-900 bg-rose-100/90 px-1.5 py-0.2 rounded-full inline-block">絵本・スタンプ</span>
+          <div class="min-w-0 flex-1">
+            <span class="text-[9px] font-bold text-rose-900 bg-rose-100/90 px-1.5 py-0.2 rounded-full inline-block whitespace-nowrap">絵本・スタンプ</span>
             <div class="font-bold text-xs sm:text-sm text-[#2c2520] truncate mt-0.5">絵本『ころまる』</div>
-            <span class="text-[10px] text-stone-600 font-medium block truncate">公式サイト＆LINEスタンプ</span>
+            <span class="text-[10px] text-stone-600 font-medium block truncate">公式サイト＆スタンプ</span>
           </div>
         </a>
 
@@ -328,52 +338,53 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- 📱 3. ORIGINAL WEB APPS（改善⑥・⑦：セージグリーンの独立セクション枠＋4アプリ統一大型カード） -->
+    <!-- 📱 3. ORIGINAL WEB APPS（v3.1 / v2.0 / v2.1 最新版に完全同期） -->
     <!-- ========================================== -->
     <section id="section-apps" class="bg-gradient-to-b from-[#eef3ef] to-[#e6ede8] rounded-3xl p-4 sm:p-6 border-2 border-[#c8d8cc] shadow-sm space-y-5 scroll-mt-16">
       <div class="border-b-2 border-[#385a43]/20 pb-3 flex flex-wrap items-end justify-between gap-2">
         <div>
           <span class="bg-[#385a43] text-white font-en text-[10px] font-extrabold tracking-[0.18em] px-2.5 py-0.5 rounded-full uppercase inline-block mb-1">ORIGINAL WEB APPS</span>
-          <!-- 改善⑥-1：オリジナルWEBアプリ と表記 -->
           <h2 class="font-serif-jp text-lg sm:text-xl font-bold text-[#1f2e24]">オリジナルWEBアプリ</h2>
         </div>
-        <span class="text-[11px] text-[#385a43] font-bold bg-white/80 px-2.5 py-1 rounded-full border border-[#c8d8cc]">すべて無料・ブラウザですぐ使えます</span>
+        <span class="text-[11px] text-[#385a43] font-bold bg-white/80 px-2.5 py-1 rounded-full border border-[#c8d8cc] whitespace-nowrap">すべて無料・ブラウザですぐ使えます</span>
       </div>
 
-      <!-- 🟢 アプリ①：VANTRIP（ヴァントリップ） -->
+      <!-- 🟢 アプリ①：VANTRIP v3.1（フォレストグリーン × サンセット） -->
       <article id="app-vantrip" class="studio-card bg-white rounded-3xl border-2 border-[#2b4c2b]/25 shadow-sm overflow-hidden scroll-mt-16">
         <div class="grid grid-cols-1 md:grid-cols-12">
           <a href="https://vantrip-gamma.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="md:col-span-5 bg-[#2b4c2b] relative overflow-hidden aspect-[16/9] md:aspect-auto flex items-center justify-center group">
-            <img src="https://vantrip-gamma.vercel.app/vantrip-ogp.png" alt="VANTRIP 車中泊スマートしおり" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <img src="https://vantrip-gamma.vercel.app/vantrip-ogp.png?v=3" alt="VANTRIP 車中泊スマートしおり" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
           </a>
 
           <div class="md:col-span-7 p-4 sm:p-6 flex flex-col justify-between space-y-4">
             <div class="space-y-2.5">
               <div class="flex items-center gap-3">
-                <img src="https://vantrip-gamma.vercel.app/icon.png" alt="VANTRIPアイコン" class="w-13 h-13 ios-app-icon object-cover shrink-0" style="width: 52px; height: 52px;">
-                <div>
-                  <span class="text-[10px] font-bold text-[#2b4c2b] bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">車中泊・バンライフ専用</span>
-                  <h3 class="font-en text-lg sm:text-xl font-black text-[#1f2923] tracking-tight mt-0.5">VANTRIP <span class="text-xs font-bold text-stone-500 font-sans">（ヴァントリップ）</span></h3>
+                <img src="https://vantrip-gamma.vercel.app/icon.png?v=3" alt="VANTRIPアイコン" class="ios-app-icon object-cover shrink-0" style="width: 52px; height: 52px;">
+                <div class="min-w-0">
+                  <span class="text-[10px] font-bold text-[#2b4c2b] bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full inline-block">車中泊・バンライフ専用</span>
+                  <h3 class="font-en text-lg sm:text-xl font-black text-[#1f2923] tracking-tight mt-0.5 leading-snug">
+                    VANTRIP <span class="inline-block text-xs font-bold text-stone-500 font-sans">（ヴァントリップ）</span>
+                  </h3>
                 </div>
               </div>
 
-              <p class="text-xs sm:text-sm font-bold text-[#2b4c2b] leading-snug pt-0.5">
+              <p class="text-xs sm:text-sm font-bold text-[#2b4c2b] leading-snug jp-phrase">
                 「どこで寝る？お風呂は？ルートは？」車中泊の面倒な下調べがこれ1つで完結！
               </p>
-              <p class="text-xs text-stone-600 leading-relaxed">
+              <p class="text-xs text-stone-600 leading-relaxed jp-phrase">
                 出発地と行きたい方面を入れるだけで、道の駅や公認RVパーク、日帰り温泉、ご当地グルメ、高速代・ガソリン代の目安まで繋がった「たびのしおり」をAIが自動作成。旅先での急な雨や時間遅れのリスケもワンタップで調整できます。
               </p>
             </div>
 
             <div class="space-y-2 pt-1">
-              <a href="https://vantrip-gamma.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-[#2b4c2b] via-[#3b663b] to-[#2b4c2b] hover:opacity-95 active:scale-[0.99] text-white font-black py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 text-xs sm:text-sm transition">
+              <a href="https://vantrip-gamma.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-[#2b4c2b] via-[#3b663b] to-[#2b4c2b] hover:opacity-95 active:scale-[0.99] text-white font-black py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 text-xs sm:text-sm transition whitespace-nowrap">
                 <span>🚐</span><span>車中泊のプランを作ってみる</span><span>➔</span>
               </a>
               <div class="grid grid-cols-2 gap-2">
-                <a href="https://note.com/yuitumu_app/n/n076dad46e9e8" target="_blank" rel="noopener noreferrer" class="bg-[#f4f7f4] hover:bg-emerald-50 text-[#2b4c2b] border border-emerald-200/80 font-bold py-2.5 px-3 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition">
-                  <span>📖</span><span>詳しい使い方 (note)</span>
+                <a href="https://note.com/yuitumu_app/n/n076dad46e9e8" target="_blank" rel="noopener noreferrer" class="bg-[#f4f7f4] hover:bg-emerald-50 text-[#2b4c2b] border border-emerald-200/80 font-bold py-2.5 px-2 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition whitespace-nowrap">
+                  <span>📖</span><span>使い方 (note)</span>
                 </a>
-                <a href="https://vantrip-ryo.vercel.app/?id=mamwqz&openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold py-2.5 px-3 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition">
+                <a href="https://vantrip-gamma.vercel.app/?id=adizgb&openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold py-2.5 px-2 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition whitespace-nowrap">
                   <span>👀</span><span>完成見本を見る</span>
                 </a>
               </div>
@@ -382,99 +393,98 @@
         </div>
       </article>
 
-      <!-- 🔵 アプリ②：TRIPNOTE（トリップノート） -->
+      <!-- 🔵 アプリ②：TRIPNOTE v3.1（ロイヤルネイビー × スカイブルー） -->
       <article id="app-tripnote" class="studio-card bg-white rounded-3xl border-2 border-[#1e3a8a]/25 shadow-sm overflow-hidden scroll-mt-16">
         <div class="grid grid-cols-1 md:grid-cols-12">
           <a href="https://tripnote-gold.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="md:col-span-5 bg-[#1e3a8a] relative overflow-hidden aspect-[16/9] md:aspect-auto flex items-center justify-center group">
-            <img src="https://tripnote-gold.vercel.app/tripnote-ogp.png" alt="TRIPNOTE 旅行AIスマートしおり" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <img src="https://tripnote-gold.vercel.app/tripnote-ogp.png?v=3" alt="TRIPNOTE 旅行AIスマートしおり" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
           </a>
 
           <div class="md:col-span-7 p-4 sm:p-6 flex flex-col justify-between space-y-4">
             <div class="space-y-2.5">
               <div class="flex items-center gap-3">
-                <img src="https://tripnote-gold.vercel.app/icon.png" alt="TRIPNOTEアイコン" class="w-13 h-13 ios-app-icon object-cover shrink-0" style="width: 52px; height: 52px;">
-                <div>
-                  <span class="text-[10px] font-bold text-[#1e3a8a] bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">ホテル泊・新幹線・飛行機・レンタカー</span>
-                  <h3 class="font-en text-lg sm:text-xl font-black text-slate-900 tracking-tight mt-0.5">TRIPNOTE <span class="text-xs font-bold text-stone-500 font-sans">（トリップノート）</span></h3>
+                <img src="https://tripnote-gold.vercel.app/icon.png?v=3" alt="TRIPNOTEアイコン" class="ios-app-icon object-cover shrink-0" style="width: 52px; height: 52px;">
+                <div class="min-w-0">
+                  <span class="text-[10px] font-bold text-[#1e3a8a] bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full inline-block">ホテル泊・新幹線・飛行機・レンタカー</span>
+                  <h3 class="font-en text-lg sm:text-xl font-black text-slate-900 tracking-tight mt-0.5 leading-snug">
+                    TRIPNOTE <span class="inline-block text-xs font-bold text-stone-500 font-sans">（トリップノート）</span>
+                  </h3>
                 </div>
               </div>
 
-              <p class="text-xs sm:text-sm font-bold text-[#1e3a8a] leading-snug pt-0.5">
+              <p class="text-xs sm:text-sm font-bold text-[#1e3a8a] leading-snug jp-phrase">
                 ホテル泊や新幹線・飛行機でのお出かけに！家族や友人とシェアできるスマートしおり
               </p>
-              <p class="text-xs text-stone-600 leading-relaxed">
+              <p class="text-xs text-stone-600 leading-relaxed jp-phrase">
                 移動手段（車・レンタカー・電車・飛行機）に合わせて無理のない観光タイムラインと持ち物チェックリストを自動設計。完成したしおりは専用URLで家族や友人のスマホへ簡単に共有できます。
               </p>
             </div>
 
             <div class="space-y-2 pt-1">
-              <a href="https://tripnote-gold.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-[#1e3a8a] via-[#0284c7] to-[#1e3a8a] hover:opacity-95 active:scale-[0.99] text-white font-black py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 text-xs sm:text-sm transition">
+              <a href="https://tripnote-gold.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-[#1e3a8a] via-[#2563eb] to-[#0ea5e9] hover:opacity-95 active:scale-[0.99] text-white font-black py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 text-xs sm:text-sm transition whitespace-nowrap">
                 <span>✈️</span><span>旅行のしおりを作ってみる</span><span>➔</span>
               </a>
               <div class="grid grid-cols-2 gap-2">
-                <a href="https://note.com/yuitumu_app/n/n076dad46e9e8" target="_blank" rel="noopener noreferrer" class="bg-sky-50/70 hover:bg-sky-100/70 text-[#1e3a8a] border border-sky-200/80 font-bold py-2.5 px-3 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition">
-                  <span>📖</span><span>詳しい使い方 (note)</span>
+                <a href="https://note.com/yuitumu_app/n/n076dad46e9e8" target="_blank" rel="noopener noreferrer" class="bg-sky-50/70 hover:bg-sky-100/70 text-[#1e3a8a] border border-sky-200/80 font-bold py-2.5 px-2 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition whitespace-nowrap">
+                  <span>📖</span><span>使い方 (note)</span>
                 </a>
-                <a href="https://tripnote-gold.vercel.app/?id=h640c1&openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold py-2.5 px-3 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition">
+                <a href="https://tripnote-gold.vercel.app/?id=h640c1&openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold py-2.5 px-2 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition whitespace-nowrap">
                   <span>👀</span><span>完成見本を見る</span>
                 </a>
               </div>
-              <!-- 改善⑥-3：VANTRIPと基本操作が共通である旨の親切な案内文 -->
-              <p class="text-[10px] text-slate-500 text-center leading-tight pt-0.5">
-                ※「詳しい使い方(note)」は姉妹アプリVANTRIPの解説記事ですが、基本の使い方は一緒なのでそのままご活用いただけます✨
+              <p class="text-[10px] text-slate-500 text-center leading-relaxed jp-phrase pt-0.5">
+                ※「使い方(note)」は姉妹アプリVANTRIPの解説ですが、基本操作は共通のためそのままご活用いただけます✨
               </p>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- 🟤 アプリ③：TRIP LOGUE（改善⑥-2・⑥-4・質問①-2：カタカナ表記＋大型OGPカード形式＋サンプル画像＆動画ビューア） -->
-      <article id="app-triplogue" class="studio-card bg-white rounded-3xl border-2 border-[#2c221e]/25 shadow-sm overflow-hidden scroll-mt-16">
+      <!-- 🌌 アプリ③：TRIP LOGUE v2.0（洗練ディープネイビー × シャンパンゴールド） -->
+      <article id="app-triplogue" class="studio-card bg-white rounded-3xl border-2 border-[#182638]/30 shadow-sm overflow-hidden scroll-mt-16">
         <div class="grid grid-cols-1 md:grid-cols-12">
-          <!-- 左側OGPビジュアル（triplogue-ogp.png をアップロードすると自動で表示されます） -->
-          <a href="https://trip-logue.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="md:col-span-5 bg-[#2c221e] relative overflow-hidden aspect-[16/9] md:aspect-auto flex items-center justify-center group">
-            <img src="triplogue-ogp.png" alt="TRIP LOGUE 旅と車中泊のスクラップブック" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-            <div class="hidden w-full h-full p-5 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#2c221e] via-[#4a3730] to-[#8c5a3c] text-[#f5efe6]">
+          <a href="https://trip-logue.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="md:col-span-5 bg-[#182638] relative overflow-hidden aspect-[16/9] md:aspect-auto flex items-center justify-center group">
+            <img src="https://trip-logue.vercel.app/triplogue-ogp.png?v=2" alt="TRIP LOGUE 旅と車中泊のスクラップブック" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+            <div class="hidden w-full h-full p-5 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#182638] via-[#243752] to-[#111c2b] text-[#f8f5ef]">
               <div class="flex items-center gap-2 mb-2">
-                <span class="bg-white text-[#2c221e] px-2.5 py-1 rounded shadow-sm text-xs font-bold rotate-[-4deg]">📸 旅の写真</span>
-                <span class="bg-white text-[#2c221e] px-2.5 py-1 rounded shadow-sm text-xs font-bold rotate-[3deg]">🎬 10秒動画</span>
+                <span class="bg-white text-[#182638] px-2.5 py-1 rounded shadow-sm text-xs font-bold rotate-[-4deg]">📸 旅の写真</span>
+                <span class="bg-white text-[#182638] px-2.5 py-1 rounded shadow-sm text-xs font-bold rotate-[3deg]">🎬 10秒動画</span>
               </div>
-              <span class="font-en text-base font-extrabold tracking-widest text-amber-200">TRIP LOGUE</span>
-              <span class="font-serif-jp text-xs mt-1 text-stone-200">全15テーマの雑誌風スクラップ＆スライドショー</span>
-              <span class="text-[8px] text-stone-400 mt-2 font-mono">※ triplogue-ogp.png で差し替え可能</span>
+              <span class="font-en text-base font-extrabold tracking-widest text-[#dfca9f]">TRIP LOGUE</span>
+              <span class="font-serif-jp text-xs mt-1 text-slate-200">新20テーマの雑誌風アルバム＆スライドショー</span>
             </div>
           </a>
 
-          <!-- 右側：詳細＆アクションボタン -->
           <div class="md:col-span-7 p-4 sm:p-6 flex flex-col justify-between space-y-4">
             <div class="space-y-2.5">
               <div class="flex items-center gap-3">
-                <img src="https://trip-logue.vercel.app/icon.png" alt="TRIP LOGUEアイコン" class="w-13 h-13 ios-app-icon object-cover shrink-0 bg-[#2c221e]" style="width: 52px; height: 52px;">
-                <div>
-                  <span class="text-[10px] font-bold text-[#8c5a3c] bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">旅と車中泊のアルバム作成</span>
-                  <h3 class="font-en text-lg sm:text-xl font-black text-[#2c221e] tracking-tight mt-0.5">TRIP LOGUE <span class="text-xs font-bold text-stone-500 font-sans">（トリップローグ）</span></h3>
+                <img src="https://trip-logue.vercel.app/icon.png?v=2" alt="TRIP LOGUEアイコン" class="ios-app-icon object-cover shrink-0 bg-[#182638]" style="width: 52px; height: 52px;">
+                <div class="min-w-0">
+                  <span class="text-[10px] font-bold text-[#182638] bg-[#f5efe2] border border-[#c9a258]/60 px-2.5 py-0.5 rounded-full inline-block">旅と車中泊のアルバム作成</span>
+                  <h3 class="font-en text-lg sm:text-xl font-black text-[#182638] tracking-tight mt-0.5 leading-snug">
+                    TRIP LOGUE <span class="inline-block text-xs font-bold text-stone-500 font-sans">（トリップローグ）</span>
+                  </h3>
                 </div>
               </div>
 
-              <p class="text-xs sm:text-sm font-bold text-[#5c3d28] leading-snug pt-0.5">
-                スマホに眠っている旅の写真や10秒動画が、雑誌のようなスクラップブック＆スライドショーに！
+              <p class="text-xs sm:text-sm font-bold text-[#1e324a] leading-snug jp-phrase">
+                旅の写真と10秒動画が、めくるたびに笑顔になる雑誌風アルバム＆音楽スライドショーに！
               </p>
-              <p class="text-xs text-stone-600 leading-relaxed">
-                旅のしおりや思い出メモからAIで文章を自動構成。写真をチェキ風に並べて高画質PNG画像としてスマホに一括保存したり、音楽付きのスライドショー動画として再生・SNS投稿できます。
+              <p class="text-xs text-stone-600 leading-relaxed jp-phrase">
+                実写＆水彩の新20テーマ背景と自由な文字装飾・40種スタンプで直感的に編集。Instagramに最適な4:5高画質PNGでスマホへ一括保存でき、音声動画入りのシネマ風スライドショーも再生できます。
               </p>
             </div>
 
             <div class="space-y-2 pt-1">
-              <a href="https://trip-logue.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-[#2c221e] via-[#4a3730] to-[#2c221e] hover:opacity-95 active:scale-[0.99] text-[#f5efe6] font-black py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 text-xs sm:text-sm transition">
-                <span>📖</span><span>旅のスクラップブックを作る</span><span>➔</span>
+              <a href="https://trip-logue.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #182638 0%, #243752 60%, #182638 100%);" class="w-full hover:opacity-95 active:scale-[0.99] text-[#f8f5ef] border border-[#c9a258]/70 font-black py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 text-xs sm:text-sm transition whitespace-nowrap">
+                <span>📖</span><span>旅のスクラップブックを作る</span><span class="text-[#dfca9f]">➔</span>
               </a>
-              <!-- 質問①-2：その場で保存済みの画像やスライドショー動画が見られるサンプルボタン -->
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="openSampleShowcase('triplogue', 'images')" class="bg-amber-50 hover:bg-amber-100 text-[#5c3d28] border border-amber-300/80 font-bold py-2.5 px-2 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition cursor-pointer">
-                  <span>🖼️</span><span>完成画像サンプルを見る</span>
+                <button type="button" onclick="openSampleShowcase('triplogue', 'images')" class="bg-[#f8f4ea] hover:bg-[#f0e7d5] text-[#182638] border border-[#c9a258]/60 font-bold py-2.5 px-2 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition cursor-pointer whitespace-nowrap">
+                  <span>🖼️</span><span>完成画像を見る</span>
                 </button>
-                <button type="button" onclick="openSampleShowcase('triplogue', 'video')" class="bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300/80 font-bold py-2.5 px-2 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition cursor-pointer">
-                  <span>🎬</span><span>スライドショー見本</span>
+                <button type="button" onclick="openSampleShowcase('triplogue', 'video')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300/80 font-bold py-2.5 px-2 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition cursor-pointer whitespace-nowrap">
+                  <span>🎬</span><span>動画見本を見る</span>
                 </button>
               </div>
             </div>
@@ -482,53 +492,52 @@
         </div>
       </article>
 
-      <!-- 🟠 アプリ④：CLIP NOTE（改善⑥-2・⑥-4・質問①-2：カタカナ表記＋大型OGPカード形式＋サンプル画像＆動画ビューア） -->
-      <article id="app-clipnote" class="studio-card bg-white rounded-3xl border-2 border-[#8c5a3c]/25 shadow-sm overflow-hidden scroll-mt-16">
+      <!-- 🌸 アプリ④：CLIP NOTE v2.1（明るいピーチピンク × フレッシュミント） -->
+      <article id="app-clipnote" class="studio-card bg-white rounded-3xl border-2 border-[#fbcfe8] shadow-sm overflow-hidden scroll-mt-16">
         <div class="grid grid-cols-1 md:grid-cols-12">
-          <!-- 左側OGPビジュアル（clipnote-ogp.png をアップロードすると自動で表示されます） -->
-          <a href="https://clip-note-hazel.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="md:col-span-5 bg-[#8c5a3c] relative overflow-hidden aspect-[16/9] md:aspect-auto flex items-center justify-center group">
-            <img src="clipnote-ogp.png" alt="CLIP NOTE 日常・趣味のスクラップブック" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-            <div class="hidden w-full h-full p-5 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#7c3a19] via-[#8c5a3c] to-[#b45309] text-white">
+          <a href="https://clip-note-hazel.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="md:col-span-5 bg-[#fff0f6] relative overflow-hidden aspect-[16/9] md:aspect-auto flex items-center justify-center group">
+            <img src="https://clip-note-hazel.vercel.app/clipnote-ogp.png?v=2" alt="CLIP NOTE 日常・趣味のスクラップブック" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+            <div class="hidden w-full h-full p-5 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#ff5e84] via-[#f472b6] to-[#14b8a6] text-white">
               <div class="flex flex-wrap justify-center gap-1.5 mb-2">
-                <span class="bg-white/95 text-[#2c221e] px-2 py-0.5 rounded-full text-[10px] font-bold">☕ カフェ巡り</span>
-                <span class="bg-white/95 text-[#2c221e] px-2 py-0.5 rounded-full text-[10px] font-bold">👶 子ども行事</span>
-                <span class="bg-white/95 text-[#2c221e] px-2 py-0.5 rounded-full text-[10px] font-bold">📚 読書・推し活</span>
+                <span class="bg-white/95 text-[#334155] px-2 py-0.5 rounded-full text-[10px] font-bold">☕ カフェ巡り</span>
+                <span class="bg-white/95 text-[#334155] px-2 py-0.5 rounded-full text-[10px] font-bold">👶 子ども行事</span>
+                <span class="bg-white/95 text-[#334155] px-2 py-0.5 rounded-full text-[10px] font-bold">📚 読書・推し活</span>
               </div>
-              <span class="font-en text-base font-extrabold tracking-widest text-amber-200">CLIP NOTE</span>
-              <span class="font-serif-jp text-xs mt-1 text-orange-50">日常・趣味・思い出のスクラップ＆動画</span>
-              <span class="text-[8px] text-orange-200/70 mt-2 font-mono">※ clipnote-ogp.png で差し替え可能</span>
+              <span class="font-en text-base font-extrabold tracking-widest text-white">CLIP NOTE</span>
+              <span class="font-serif-jp text-xs mt-1 text-pink-50">日常の「好き」をときめく1冊＆動画に</span>
             </div>
           </a>
 
-          <!-- 右側：詳細＆アクションボタン -->
           <div class="md:col-span-7 p-4 sm:p-6 flex flex-col justify-between space-y-4">
             <div class="space-y-2.5">
               <div class="flex items-center gap-3">
-                <img src="https://clip-note-hazel.vercel.app/icon.png" alt="CLIP NOTEアイコン" class="w-13 h-13 ios-app-icon object-cover shrink-0 bg-[#8c5a3c]" style="width: 52px; height: 52px;" onerror="this.onerror=null; this.src='https://trip-logue.vercel.app/icon.png';">
-                <div>
-                  <span class="text-[10px] font-bold text-amber-900 bg-orange-50 border border-orange-200 px-2.5 py-0.5 rounded-full">日常・趣味・行事のスクラップ</span>
-                  <h3 class="font-en text-lg sm:text-xl font-black text-[#2c221e] tracking-tight mt-0.5">CLIP NOTE <span class="text-xs font-bold text-stone-500 font-sans">（クリップノート）</span></h3>
+                <img src="https://clip-note-hazel.vercel.app/icon.png?v=2" alt="CLIP NOTEアイコン" class="ios-app-icon object-cover shrink-0 bg-[#fff0f6]" style="width: 52px; height: 52px;" onerror="this.onerror=null; this.src='https://trip-logue.vercel.app/icon.png';">
+                <div class="min-w-0">
+                  <span class="text-[10px] font-bold text-[#0f766e] bg-[#f0fdfa] border border-[#99f6e4] px-2.5 py-0.5 rounded-full inline-block">日常・趣味・行事のスクラップ</span>
+                  <h3 class="font-en text-lg sm:text-xl font-black text-[#334155] tracking-tight mt-0.5 leading-snug">
+                    CLIP NOTE <span class="inline-block text-xs font-bold text-stone-500 font-sans">（クリップノート）</span>
+                  </h3>
                 </div>
               </div>
 
-              <p class="text-xs sm:text-sm font-bold text-[#7c3a19] leading-snug pt-0.5">
-                カフェ巡り・子どもの行事・読書・推し活・ペット記録など、日常の「好き」を1冊のノートに！
+              <p class="text-xs sm:text-sm font-bold text-[#db2777] leading-snug jp-phrase">
+                カフェ巡り・子どもの行事・読書・推し活・レシピまで、日常の「好き」をときめく1冊に！
               </p>
-              <p class="text-xs text-stone-600 leading-relaxed">
-                9種類のジャンルを選ぶだけで、見出しや実用スタンプ（ベストメニュー・成長ハイライト等）が自動最適化。写真に「★5」や「👑BEST」などの評価バッジも付けられ、画像保存もスライドショー動画もワンタップです。
+              <p class="text-xs text-stone-600 leading-relaxed jp-phrase">
+                9種のジャンルプリセットで、見出し・実用メモ枠・AI指示書を自動最適化。新20テーマ背景と自由な文字装飾に加え、「★5」や「👑BEST」評価バッジも1タップで付けられます。
               </p>
             </div>
 
             <div class="space-y-2 pt-1">
-              <a href="https://clip-note-hazel.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-[#8c5a3c] via-[#a86c49] to-[#8c5a3c] hover:opacity-95 active:scale-[0.99] text-white font-black py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 text-xs sm:text-sm transition">
+              <a href="https://clip-note-hazel.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #ff5e84 0%, #f43f5e 100%);" class="w-full hover:opacity-95 active:scale-[0.99] text-white font-black py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 text-xs sm:text-sm transition whitespace-nowrap">
                 <span>📎</span><span>日常・趣味のノートを作る</span><span>➔</span>
               </a>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="openSampleShowcase('clipnote', 'images')" class="bg-orange-50 hover:bg-orange-100 text-[#7c3a19] border border-orange-300/80 font-bold py-2.5 px-2 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition cursor-pointer">
-                  <span>🖼️</span><span>完成画像サンプルを見る</span>
+                <button type="button" onclick="openSampleShowcase('clipnote', 'images')" class="bg-[#fff0f6] hover:bg-[#ffe4ef] text-[#db2777] border border-[#fbcfe8] font-bold py-2.5 px-2 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition cursor-pointer whitespace-nowrap">
+                  <span>🖼️</span><span>完成画像を見る</span>
                 </button>
-                <button type="button" onclick="openSampleShowcase('clipnote', 'video')" class="bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300/80 font-bold py-2.5 px-2 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition cursor-pointer">
-                  <span>🎬</span><span>スライドショー見本</span>
+                <button type="button" onclick="openSampleShowcase('clipnote', 'video')" class="bg-[#f0fdfa] hover:bg-[#ccfbf1] text-[#0f766e] border border-[#99f6e4] font-bold py-2.5 px-2 rounded-xl text-[11px] sm:text-xs flex items-center justify-center gap-1 transition cursor-pointer whitespace-nowrap">
+                  <span>🎬</span><span>動画見本を見る</span>
                 </button>
               </div>
             </div>
@@ -539,102 +548,118 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- 📝 4. OFFICIAL NOTE & STORIES（改善⑦・⑧：note公式らしいクリーンな白×noteグリーン枠で安心感を演出） -->
+    <!-- 📝 4. OFFICIAL NOTE & STORIES（v2.0 3段ハイブリッド構成＋アイコン下空白解消） -->
     <!-- ========================================== -->
     <section id="section-note" class="bg-gradient-to-b from-[#effaf7] to-[#e6f5f1] rounded-3xl p-4 sm:p-6 border-2 border-[#b8e3d8] shadow-sm space-y-5 scroll-mt-16">
       <div class="border-b-2 border-[#2cb696]/25 pb-3 flex flex-wrap items-end justify-between gap-2">
         <div>
           <span class="bg-[#2cb696] text-white font-en text-[10px] font-extrabold tracking-[0.18em] px-2.5 py-0.5 rounded-full uppercase inline-block mb-1">OFFICIAL NOTE & STORIES</span>
-          <h2 class="font-serif-jp text-lg sm:text-xl font-bold text-[#193831]">公式note｜車中泊のリアル体験記・DIY</h2>
+          <h2 class="font-serif-jp text-lg sm:text-xl font-bold text-[#193831]">公式note｜車中泊体験記・アプリ解説</h2>
         </div>
-        <span class="text-[11px] text-[#1e876e] font-bold bg-white px-2.5 py-1 rounded-full border border-[#b8e3d8]">note.com 公式クリエイターページ</span>
+        <span class="text-[11px] text-[#1e876e] font-bold bg-white px-2.5 py-1 rounded-full border border-[#b8e3d8] whitespace-nowrap">note.com 公式ページ</span>
       </div>
 
-      <!-- 改善⑧：一目で「note（note.com）の安全な公式ブログ」だと分かるクリーンなプロフィールカード -->
-      <a href="https://note.com/yuitumu_app" target="_blank" rel="noopener noreferrer" class="studio-card block bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-[#2cb696] relative overflow-hidden group">
-        <!-- 上部のnoteカラーアクセントライン -->
+      <!-- ① 公式noteアカウント紹介カード（他アプリと同じ3段構造にしてアイコン下の空白を完全解消！） -->
+      <div class="studio-card bg-white rounded-3xl p-4 sm:p-6 shadow-sm border-2 border-[#2cb696] relative overflow-hidden space-y-3.5">
         <div class="absolute top-0 left-0 right-0 h-2 bg-[#41C9B4]"></div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-          <div class="flex items-start sm:items-center gap-4">
-            <!-- note-icon.png をアップロードすると自動でここに表示されます -->
-            <div class="w-16 h-16 rounded-2xl bg-white border-2 border-[#41C9B4]/40 overflow-hidden shrink-0 flex items-center justify-center shadow-xs">
-              <img src="note-icon.png" alt="note公式アイコン" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-              <div class="hidden w-full h-full bg-[#41C9B4] text-white flex flex-col items-center justify-center font-en font-black leading-none">
-                <span class="text-base tracking-tight">note</span>
-              </div>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[10px] font-black bg-[#41C9B4] text-white px-2.5 py-0.5 rounded-md">note 公式アカウント</span>
-                <span class="text-[11px] font-mono text-stone-500 bg-stone-100 px-2 py-0.5 rounded">note.com/yuitumu_app</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-black text-[#2c2520] leading-snug group-hover:text-[#1e876e] transition">
-                ゆいつむ工房｜週末は家族でゆるっと車中泊
-              </h3>
-              <p class="text-xs text-stone-600 leading-relaxed">
-                人気の文章配信サイト「note」にて、子連れ車中泊のリアルな旅費・失敗談、自作ベッドキットのDIY、アプリの詳しい使い方ガイドを無料公開しています（会員登録なしでどなたでも安全にお読みいただけます✨）。
-              </p>
+        <!-- 上段：アイコン ＋ アカウント名（高さが揃い空白ゼロ） -->
+        <div class="flex items-center gap-3.5 pt-1">
+          <div class="ios-app-icon bg-white border-2 border-[#41C9B4]/40 overflow-hidden shrink-0 flex items-center justify-center" style="width: 52px; height: 52px;">
+            <img src="images/common/note-icon.png" alt="note公式アイコン" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+            <div class="hidden w-full h-full bg-[#41C9B4] text-white flex flex-col items-center justify-center font-en font-black leading-none">
+              <span class="text-sm tracking-tight">note</span>
             </div>
           </div>
 
-          <div class="bg-[#41C9B4] group-hover:bg-[#34b39f] text-white font-black text-xs px-5 py-3 rounded-xl text-center shrink-0 shadow-sm transition whitespace-nowrap">
-            noteで記事一覧を読む ↗
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[10px] font-black bg-[#41C9B4] text-white px-2 py-0.5 rounded-md whitespace-nowrap">note 公式アカウント</span>
+              <span class="text-[10px] font-mono text-stone-500 bg-stone-100 px-2 py-0.5 rounded whitespace-nowrap">note.com/yuitumu_app</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-black text-[#2c2520] leading-snug jp-phrase">
+              ゆいつむ工房｜週末は家族でゆるっと車中泊
+            </h3>
           </div>
         </div>
-      </a>
 
-      <!-- ② ピックアップ記事：絵本のように並んだカード一覧（下のJavaScript配列から自動生成されます） -->
-      <div class="space-y-2.5 pt-1">
+        <!-- 中段：横幅100%の説明文 -->
+        <p class="text-xs text-stone-600 leading-relaxed jp-phrase">
+          文章配信サイト「note」にて、子連れ車中泊のリアルな旅費・道の駅の辛口★評価・失敗談から、自作アプリの使い方ガイドや開発裏話まで公開しています。会員登録なしでどなたでも安全にお読みいただけます✨
+        </p>
+
+        <!-- 下段：全幅ボタン -->
+        <a href="https://note.com/yuitumu_app" target="_blank" rel="noopener noreferrer" class="block w-full bg-[#41C9B4] hover:bg-[#34b39f] active:scale-[0.99] text-white font-black text-xs sm:text-sm py-3 px-4 rounded-2xl text-center shadow-sm transition whitespace-nowrap">
+          📝 noteのトップページ・フォローはこちら ↗
+        </a>
+      </div>
+
+      <!-- ② 【ハイブリッド1段目】✨ NEW 最新記事ピックアップ枠（自動生成） -->
+      <div id="noteNewPickupContainer" class="hidden"></div>
+
+      <!-- ③ 【ハイブリッド2段目】横スクロール対応 マガジン切替タブ ＆ マガジン紹介帯 -->
+      <div class="space-y-3 pt-1">
         <div class="flex items-center justify-between px-1">
-          <span class="text-xs font-black text-[#193831]">📚 公開中のnote記事（タップで直接noteの記事が開きます）</span>
+          <span class="text-xs font-black text-[#193831]">📚 マガジン別に記事を探す</span>
+          <span class="text-[10px] text-[#1e876e] font-bold">タブで絞り込み ▼</span>
         </div>
 
+        <!-- マガジンタブバー -->
+        <div id="noteMagazineTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- 選択中マガジンの紹介帯（特定マガジン選択時のみ自動表示） -->
+        <div id="noteMagazineBanner" class="hidden bg-white/95 rounded-2xl p-4 border border-[#8fdac4] shadow-2xs space-y-2.5"></div>
+
+        <!-- ④ 【ハイブリッド3段目】記事カード一覧（初期表示4件 ＋ もっと見るボタン自動出現） -->
         <div id="noteArticlesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+        <!-- もっと見るボタン（記事数が5件以上になると自動で表示） -->
+        <div id="noteShowMoreWrap" class="hidden pt-1 text-center">
+          <button type="button" id="noteShowMoreBtn" onclick="expandMoreNoteArticles()" class="bg-white hover:bg-[#f0faf7] active:scale-95 text-[#1e876e] border-2 border-[#2cb696] font-black text-xs px-6 py-2.5 rounded-full shadow-2xs transition">
+            📂 他の記事をもっと見る
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- ========================================== -->
-    <!-- 🐶 5. PICTURE BOOK & LINE STAMP（改善⑦・⑨：🐶絵文字を消し、アップしたアイコン画像を大きく表示） -->
+    <!-- 📕 5. PICTURE BOOK & LINE STAMP（創作絵本『ころまる』シリーズ） -->
     <!-- ========================================== -->
     <section id="section-koromaru" class="bg-gradient-to-br from-[#fdf5e8] via-[#fff9f0] to-[#f7e8d4] rounded-3xl p-4 sm:p-6 border-2 border-[#e6cca8] shadow-sm space-y-5 scroll-mt-16">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b-2 border-[#d97757]/25 pb-3">
         <div>
           <span class="text-[10px] font-extrabold bg-[#d97757] text-white px-2.5 py-0.5 rounded-full inline-block font-en tracking-wider uppercase mb-1">PICTURE BOOK & LINE STAMP</span>
-          <!-- 改善⑨：横の🐶を消してスッキリ上品な見出しに -->
           <h2 class="font-serif-jp text-lg sm:text-xl font-bold text-[#3d2c22]">
             創作絵本『ころまる』シリーズ
           </h2>
         </div>
-        <a href="https://www.instagram.com/yuitumkoubou/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#9c5a3c] bg-white/80 px-3 py-1 rounded-full border border-[#e6cca8] hover:underline flex items-center gap-1 w-fit">
+        <a href="https://www.instagram.com/yuitumkoubou/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#9c5a3c] bg-white/80 px-3 py-1 rounded-full border border-[#e6cca8] hover:underline flex items-center gap-1 w-fit whitespace-nowrap">
           <span>📷 絵本Instagram (@yuitumkoubou)</span><span>↗</span>
         </a>
       </div>
 
-      <p class="text-xs sm:text-sm text-[#4a372c] leading-relaxed font-medium">
+      <p class="text-xs sm:text-sm text-[#4a372c] leading-relaxed font-medium jp-phrase">
         「亡くなった愛犬のミニチュアダックスフンドと、子どもたちを絵本の世界で会わせてあげたい」——そんな家族の想いから生まれたオリジナル絵本シリーズです。日常で使えるほっこり可愛いLINEスタンプも販売しています。
       </p>
 
-      <!-- 改善⑨：koromaru-book.jpg と koromaru-stamp.jpg のアイコン画像を w-24 h-24 sm:w-28 sm:h-28 (96〜112px) と大きく魅力的に表示！ -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         
         <!-- ① ころまる公式サイト（Canva）カード -->
         <a href="https://yuitumukoubou.my.canva.site/" target="_blank" rel="noopener noreferrer" class="studio-card bg-white rounded-2xl p-4 sm:p-5 border border-[#e6d3bc] shadow-2xs flex flex-col justify-between space-y-4">
           <div class="flex items-center gap-4">
             <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#f7ede0] border border-[#e6d3bc] overflow-hidden shrink-0 flex items-center justify-center shadow-xs">
-              <img src="koromaru-book.jpg" alt="絵本ころまる" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+              <img src="images/common/koromaru-book.jpg" alt="絵本ころまる" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
               <span class="hidden text-4xl">📕</span>
             </div>
             <div class="space-y-1.5 min-w-0 flex-1">
               <span class="text-[10px] font-bold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full inline-block">絵本公式サイト</span>
-              <h3 class="font-serif-jp font-bold text-base sm:text-lg text-[#2c2520] leading-snug">絵本『ころまる』公式ページ</h3>
-              <p class="text-xs text-stone-600 leading-relaxed">
+              <h3 class="font-serif-jp font-bold text-base sm:text-lg text-[#2c2520] leading-snug jp-phrase">絵本『ころまる』公式ページ</h3>
+              <p class="text-xs text-stone-600 leading-relaxed jp-phrase">
                 ころまるの物語やキャラクター紹介、絵本の世界観をご覧いただけます。
               </p>
             </div>
           </div>
-          <div class="w-full bg-[#b0724e] hover:bg-[#965d3d] text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl text-center transition shadow-xs">
+          <div class="w-full bg-[#b0724e] hover:bg-[#965d3d] text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl text-center transition shadow-xs whitespace-nowrap">
             📕 絵本『ころまる』公式サイトを見る ↗
           </div>
         </a>
@@ -643,18 +668,18 @@
         <a href="https://store.line.me/stickershop/author/5929090/ja" target="_blank" rel="noopener noreferrer" class="studio-card bg-white rounded-2xl p-4 sm:p-5 border border-[#e6d3bc] shadow-2xs flex flex-col justify-between space-y-4">
           <div class="flex items-center gap-4">
             <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#eefaf2] border border-emerald-200 overflow-hidden shrink-0 flex items-center justify-center shadow-xs">
-              <img src="koromaru-stamp.jpg" alt="ころまるLINEスタンプ" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+              <img src="images/common/koromaru-stamp.jpg" alt="ころまるLINEスタンプ" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
               <span class="hidden text-4xl">💬</span>
             </div>
             <div class="space-y-1.5 min-w-0 flex-1">
               <span class="text-[10px] font-bold text-emerald-900 bg-emerald-100 px-2.5 py-0.5 rounded-full inline-block">LINE STORE</span>
-              <h3 class="font-serif-jp font-bold text-base sm:text-lg text-[#2c2520] leading-snug">ころまる オリジナルLINEスタンプ</h3>
-              <p class="text-xs text-stone-600 leading-relaxed">
+              <h3 class="font-serif-jp font-bold text-base sm:text-lg text-[#2c2520] leading-snug jp-phrase">ころまる LINEスタンプ</h3>
+              <p class="text-xs text-stone-600 leading-relaxed jp-phrase">
                 家族や友だちとの毎日のトークがほっこり和む、ころまるのスタンプ一覧です。
               </p>
             </div>
           </div>
-          <div class="w-full bg-[#06C755] hover:bg-[#05b34c] text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl text-center transition shadow-xs">
+          <div class="w-full bg-[#06C755] hover:bg-[#05b34c] text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl text-center transition shadow-xs whitespace-nowrap">
             💬 LINEスタンプ一覧を見る ↗
           </div>
         </a>
@@ -668,7 +693,7 @@
     <section id="section-comingsoon" class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-dashed border-[#dcd0c0] shadow-2xs">
       <div class="flex flex-col sm:flex-row items-center gap-5">
         <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-2xl bg-[#faf7f2] border border-[#e5dacb] overflow-hidden shrink-0 flex items-center justify-center p-2 shadow-inner">
-          <img src="koromaru-under-construction.png" alt="現在工事中 もうちょっと待っててね" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+          <img src="images/common/koromaru-under-construction.png" alt="現在工事中 もうちょっと待っててね" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
           <div class="hidden w-full h-full flex flex-col items-center justify-center text-center p-2 bg-amber-50/60 rounded-xl border border-dashed border-amber-300">
             <span class="bg-amber-800 text-amber-50 text-[10px] font-black px-2.5 py-0.5 rounded-md mb-1">現在工事中</span>
             <span class="text-4xl my-1">🐶⛑️</span>
@@ -679,10 +704,10 @@
         <div class="flex-1 space-y-3 text-center sm:text-left">
           <div>
             <span class="font-en text-[10px] font-extrabold tracking-widest text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full uppercase">COMING SOON</span>
-            <h3 class="font-serif-jp text-base sm:text-lg font-bold text-[#2c2520] mt-1">
+            <h3 class="font-serif-jp text-base sm:text-lg font-bold text-[#2c2520] mt-1 jp-phrase">
               新しいお出かけ＆暮らしのWebアプリも開発中です！
             </h3>
-            <p class="text-xs text-stone-500 mt-0.5">
+            <p class="text-xs text-stone-500 mt-0.5 jp-phrase">
               ころまる親方がただいま鋭意工事中🐾 公開まで楽しみにお待ちください！
             </p>
           </div>
@@ -690,15 +715,15 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-left">
             <div class="bg-[#faf7f2] p-2.5 rounded-xl border border-[#e8dfd3]">
               <div class="text-xs font-black text-[#2c2520]">🏕️ CAMPTIPS</div>
-              <p class="text-[10px] text-stone-500 mt-0.5">初心者でも迷わないキャンプ準備＆知恵袋ツール</p>
+              <p class="text-[10px] text-stone-500 mt-0.5 jp-phrase">初心者でも迷わないキャンプ準備＆知恵袋ツール</p>
             </div>
             <div class="bg-[#faf7f2] p-2.5 rounded-xl border border-[#e8dfd3]">
               <div class="text-xs font-black text-[#2c2520]">🐾 PAWTRIP</div>
-              <p class="text-[10px] text-stone-500 mt-0.5">愛犬・ペットと一緒に行けるお出かけプランナー</p>
+              <p class="text-[10px] text-stone-500 mt-0.5 jp-phrase">愛犬・ペットと一緒に行けるお出かけプランナー</p>
             </div>
             <div class="bg-[#faf7f2] p-2.5 rounded-xl border border-[#e8dfd3]">
               <div class="text-xs font-black text-[#2c2520]">🎒 SONAELOG</div>
-              <p class="text-[10px] text-stone-500 mt-0.5">車中泊ギアも活かせる家族の防災・備蓄管理ログ</p>
+              <p class="text-[10px] text-stone-500 mt-0.5 jp-phrase">車中泊ギアも活かせる家族の防災・備蓄管理ログ</p>
             </div>
           </div>
         </div>
@@ -706,52 +731,52 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- 📣 7. FOLLOW & SHARE（改善③：下部バーの「共有」からここへスムーズに移動） -->
+    <!-- 📣 7. FOLLOW & SHARE -->
     <!-- ========================================== -->
     <section id="section-share" class="space-y-4 scroll-mt-16">
       <div class="bg-[#2c2520] text-[#faf7f2] rounded-3xl p-5 sm:p-6 shadow-md space-y-4">
         <div>
           <span class="font-en text-[10px] text-amber-300 font-bold tracking-widest uppercase block">FOLLOW & SHARE</span>
-          <h3 class="font-serif-jp text-base sm:text-lg font-bold text-white mt-0.5">Instagramフォロー ＆ このサイトを友人にシェア</h3>
+          <h3 class="font-serif-jp text-base sm:text-lg font-bold text-white mt-0.5 jp-phrase">Instagramフォロー ＆ このサイトを友人にシェア</h3>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <a href="https://www.instagram.com/yuitumu.app/" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/15 border border-white/15 p-3.5 rounded-2xl flex items-center justify-between transition">
-            <div class="flex items-center gap-3">
-              <span class="text-2xl">🚐</span>
-              <div>
-                <div class="text-xs font-black text-white">車中泊・旅行・アプリ公式</div>
-                <div class="text-[11px] text-amber-200 font-mono">@yuitumu.app</div>
+          <a href="https://www.instagram.com/yuitumu.app/" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/15 border border-white/15 p-3.5 rounded-2xl flex items-center justify-between gap-2 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-2xl shrink-0">🚐</span>
+              <div class="min-w-0">
+                <div class="text-xs font-black text-white truncate">車中泊・旅行・アプリ公式</div>
+                <div class="text-[11px] text-amber-200 font-mono truncate">@yuitumu.app</div>
               </div>
             </div>
-            <span class="text-xs font-bold text-white bg-white/15 px-3 py-1 rounded-full">開く ↗</span>
+            <span class="text-xs font-bold text-white bg-white/15 px-3 py-1 rounded-full shrink-0 whitespace-nowrap">開く ↗</span>
           </a>
 
-          <a href="https://www.instagram.com/yuitumkoubou/" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/15 border border-white/15 p-3.5 rounded-2xl flex items-center justify-between transition">
-            <div class="flex items-center gap-3">
-              <span class="text-2xl">🐶</span>
-              <div>
-                <div class="text-xs font-black text-white">絵本『ころまる』・工房公式</div>
-                <div class="text-[11px] text-amber-200 font-mono">@yuitumkoubou</div>
+          <a href="https://www.instagram.com/yuitumkoubou/" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/15 border border-white/15 p-3.5 rounded-2xl flex items-center justify-between gap-2 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-2xl shrink-0">🐶</span>
+              <div class="min-w-0">
+                <div class="text-xs font-black text-white truncate">絵本『ころまる』・工房公式</div>
+                <div class="text-[11px] text-amber-200 font-mono truncate">@yuitumkoubou</div>
               </div>
             </div>
-            <span class="text-xs font-bold text-white bg-white/15 px-3 py-1 rounded-full">開く ↗</span>
+            <span class="text-xs font-bold text-white bg-white/15 px-3 py-1 rounded-full shrink-0 whitespace-nowrap">開く ↗</span>
           </a>
         </div>
 
         <div class="pt-3 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <span class="text-xs font-bold text-stone-200">🙌 家族や友人に「ゆいつむ工房」を教える</span>
           <div class="grid grid-cols-3 gap-2 sm:w-80">
-            <button onclick="sharePortal('line')" class="bg-[#06C755] hover:opacity-95 active:scale-95 text-white font-black py-2.5 rounded-xl text-xs transition">LINEで送る</button>
-            <button onclick="sharePortal('x')" class="bg-black hover:bg-stone-800 active:scale-95 text-white font-black py-2.5 rounded-xl text-xs border border-white/20 transition">𝕏 でシェア</button>
-            <button onclick="sharePortal('copy')" class="bg-white/15 hover:bg-white/25 active:scale-95 text-white font-bold py-2.5 rounded-xl text-xs transition">URLコピー</button>
+            <button onclick="sharePortal('line')" class="bg-[#06C755] hover:opacity-95 active:scale-95 text-white font-black py-2.5 rounded-xl text-xs transition whitespace-nowrap">LINEで送る</button>
+            <button onclick="sharePortal('x')" class="bg-black hover:bg-stone-800 active:scale-95 text-white font-black py-2.5 rounded-xl text-xs border border-white/20 transition whitespace-nowrap">𝕏 でシェア</button>
+            <button onclick="sharePortal('copy')" class="bg-white/15 hover:bg-white/25 active:scale-95 text-white font-bold py-2.5 rounded-xl text-xs transition whitespace-nowrap">URLコピー</button>
           </div>
         </div>
       </div>
 
       <div class="bg-white border border-[#e5dacb] rounded-2xl p-3.5 text-center shadow-2xs">
-        <a href="https://docs.google.com/forms/d/14v3SR0R1WU1H_NPZbFZezi2rUW4Tv-KSEQFPfgtH2MM/viewform" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#4a3b32] hover:text-[#385a43] hover:underline inline-flex items-center justify-center gap-1.5 w-full">
-          <span>📩</span><span>お問い合わせ・ご感想・お仕事のご相談はこちら（Googleフォーム）</span><span>↗</span>
+        <a href="https://docs.google.com/forms/d/14v3SR0R1WU1H_NPZbFZezi2rUW4Tv-KSEQFPfgtH2MM/viewform" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#4a3b32] hover:text-[#385a43] hover:underline inline-flex items-center justify-center gap-1.5 w-full jp-phrase">
+          <span>📩</span><span>お問い合わせ・ご感想・お仕事のご相談（Googleフォーム）</span><span class="shrink-0">↗</span>
         </a>
       </div>
     </section>
@@ -763,35 +788,33 @@
     <p class="font-en">© Yuitumu Koubou. All Rights Reserved.</p>
   </footer>
 
-  <!-- 🖼️🎬 質問①-2：TRIP LOGUE ＆ CLIP NOTE 完成画像・スライドショー動画サンプルビューア（モーダル） -->
+  <!-- 🖼️🎬 TRIP LOGUE v2.0 ＆ CLIP NOTE v2.1 完成画像（4:5比率）・動画サンプルビューア -->
   <div id="sampleShowcaseModal" class="hidden fixed inset-0 bg-black/80 z-[150] flex items-center justify-center p-3 sm:p-4 backdrop-blur-xs">
     <div class="bg-[#faf7f2] w-full max-w-lg rounded-3xl p-4 sm:p-5 shadow-2xl border border-[#dcd0c0] space-y-3.5 max-h-[92vh] flex flex-col">
-      <div class="flex items-center justify-between border-b border-[#e5dacb] pb-2.5">
-        <div>
-          <span id="showcaseAppBadge" class="text-[10px] font-bold bg-[#2c221e] text-amber-200 px-2.5 py-0.5 rounded-full">TRIP LOGUE</span>
-          <h3 id="showcaseTitle" class="font-bold text-sm sm:text-base text-[#2c2520] mt-0.5">完成見本プレビュー</h3>
+      <div class="flex items-center justify-between border-b border-[#e5dacb] pb-2.5 gap-2">
+        <div class="min-w-0">
+          <span id="showcaseAppBadge" class="text-[10px] font-bold bg-[#182638] text-[#dfca9f] px-2.5 py-0.5 rounded-full inline-block">TRIP LOGUE</span>
+          <h3 id="showcaseTitle" class="font-bold text-sm sm:text-base text-[#2c2520] mt-0.5 truncate">完成見本プレビュー</h3>
         </div>
-        <button onclick="closeSampleShowcase()" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold text-lg flex items-center justify-center">×</button>
+        <button onclick="closeSampleShowcase()" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold text-lg flex items-center justify-center shrink-0">×</button>
       </div>
 
       <!-- 画像 / 動画 切り替えタブ -->
       <div class="grid grid-cols-2 gap-1.5 bg-[#efe9df] p-1 rounded-2xl">
-        <button id="tabBtnImages" onclick="switchShowcaseTab('images')" class="py-2 rounded-xl text-xs font-black bg-white text-[#2c2520] shadow-2xs transition">
-          🖼️ 完成画像（スワイプ閲覧）
+        <button id="tabBtnImages" onclick="switchShowcaseTab('images')" class="py-2 rounded-xl text-xs font-black bg-white text-[#2c2520] shadow-2xs transition whitespace-nowrap">
+          🖼️ 完成画像（スワイプ）
         </button>
-        <button id="tabBtnVideo" onclick="switchShowcaseTab('video')" class="py-2 rounded-xl text-xs font-bold text-stone-600 hover:text-[#2c2520] transition">
+        <button id="tabBtnVideo" onclick="switchShowcaseTab('video')" class="py-2 rounded-xl text-xs font-bold text-stone-600 hover:text-[#2c2520] transition whitespace-nowrap">
           🎬 スライドショー動画
         </button>
       </div>
 
-      <!-- ① 画像カルーセル表示エリア -->
+      <!-- ① 画像カルーセル表示エリア（4:5比率対応） -->
       <div id="showcaseImagesBox" class="space-y-2 flex-1 overflow-y-auto">
         <p class="text-[11px] text-center text-stone-600 font-medium">
-          👇 左右にスワイプして、実際に作成したアルバム画像を見られます
+          👇 左右にスワイプして完成サンプルを見られます
         </p>
-        <div id="showcaseImageSlider" class="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 px-2 no-scrollbar">
-          <!-- JSでサンプル画像4枚が挿入されます -->
-        </div>
+        <div id="showcaseImageSlider" class="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 px-2 no-scrollbar"></div>
       </div>
 
       <!-- ② スライドショー動画再生エリア -->
@@ -799,13 +822,13 @@
         <p class="text-[11px] text-stone-600 font-medium">
           👇 音楽とカメラワーク付きのスライドショー動画見本です
         </p>
-        <div class="w-full max-w-[280px] aspect-[500/707] mx-auto bg-[#181311] rounded-2xl overflow-hidden shadow-md border border-stone-300 flex items-center justify-center relative">
+        <div class="w-full max-w-[270px] aspect-[4/5] mx-auto bg-[#181311] rounded-2xl overflow-hidden shadow-md border border-stone-300 flex items-center justify-center relative">
           <video id="showcaseVideoPlayer" src="" controls playsinline class="w-full h-full object-contain"></video>
-          <div id="showcaseVideoFallback" class="hidden inset-0 p-5 flex flex-col items-center justify-center text-center text-stone-200 space-y-2 bg-gradient-to-b from-[#2c221e] to-[#181311]">
+          <div id="showcaseVideoFallback" class="hidden inset-0 p-5 flex flex-col items-center justify-center text-center text-stone-200 space-y-2 bg-gradient-to-b from-[#182638] to-[#0f172a]">
             <span class="text-4xl">🎬✨</span>
             <p class="text-xs font-bold text-amber-200">スライドショー動画サンプル</p>
-            <p class="text-[11px] text-stone-300 leading-relaxed">
-              アプリを開いて上部の「👀サンプルを見る」➔「🎬スライドショー再生」を押すと、実際の音楽付きアニメーションを今すぐ体験できます！
+            <p class="text-[11px] text-stone-300 leading-relaxed jp-phrase">
+              下のボタンからアプリを開き、トップ画面のサンプルをタップすると音楽付きスライドショーを今すぐ体験できます！
             </p>
             <span id="showcaseVideoFileHint" class="text-[9px] text-stone-400 font-mono pt-2"></span>
           </div>
@@ -814,37 +837,32 @@
 
       <!-- アプリを開くボタン -->
       <div class="pt-2 border-t border-[#e5dacb] flex gap-2">
-        <a id="showcaseOpenAppBtn" href="https://trip-logue.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="flex-1 bg-[#2c221e] hover:bg-[#3f302b] text-white font-black py-3 rounded-2xl text-xs sm:text-sm text-center shadow-md transition">
-          ✨ このアプリを実際に開いて使ってみる ➔
+        <a id="showcaseOpenAppBtn" href="https://trip-logue.vercel.app/?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="flex-1 bg-[#182638] hover:opacity-95 text-white font-black py-3 rounded-2xl text-xs sm:text-sm text-center shadow-md transition whitespace-nowrap">
+          ✨ このアプリを開いて使ってみる ➔
         </a>
       </div>
     </div>
   </div>
 
-  <!-- 📱 改善③：下部固定フローティング・ドックバー（Webアプリをグリッドアイコンに変更、「ころまる」を「共有」に変更） -->
+  <!-- 📱 下部固定フローティング・ドックバー -->
   <nav aria-label="クイックナビゲーション" class="fixed bottom-3 left-0 right-0 z-50 px-3 pointer-events-none">
     <div class="max-w-md mx-auto bg-[#2c2520]/95 backdrop-blur-md text-[#faf7f2] rounded-2xl p-1.5 shadow-2xl border border-white/15 grid grid-cols-5 gap-1 pointer-events-auto">
-      <!-- ① トップ -->
       <a href="#top" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-white/10 active:scale-95 transition">
         <svg class="w-4 h-4 stroke-current text-stone-200" fill="none" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
         <span class="text-[9px] font-bold mt-1 text-stone-200">トップ</span>
       </a>
-      <!-- ② Webアプリ（改善③：アプリケーションだと一目でわかる4分割グリッドアイコン） -->
       <a href="#section-apps" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-white/10 active:scale-95 transition">
         <svg class="w-4 h-4 stroke-current text-emerald-300" fill="none" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         <span class="text-[9px] font-bold mt-1 text-emerald-300">Webアプリ</span>
       </a>
-      <!-- ③ 体験記note -->
       <a href="#section-note" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-white/10 active:scale-95 transition">
         <svg class="w-4 h-4 stroke-current text-teal-300" fill="none" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 12h8v4H7v-4z"/></svg>
         <span class="text-[9px] font-bold mt-1 text-teal-300">体験記note</span>
       </a>
-      <!-- ④ 共有（改善③：「ころまる」から「共有」へ変更し、FOLLOW & SHAREブロックへ移動） -->
       <a href="#section-share" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-white/10 active:scale-95 transition">
         <svg class="w-4 h-4 stroke-current text-amber-300" fill="none" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
         <span class="text-[9px] font-bold mt-1 text-amber-300">共有</span>
       </a>
-      <!-- ⑤ インスタ -->
       <a href="https://www.instagram.com/yuitumu.app/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-white/10 active:scale-95 transition">
         <svg class="w-4 h-4 stroke-current text-pink-300" fill="none" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         <span class="text-[9px] font-bold mt-1 text-pink-300">インスタ</span>
@@ -853,134 +871,362 @@
   </nav>
 
   <script>
-    // ==========================================
-    // 📚 ご質問（２）：note記事データリスト（今後記事が増えたらこの一番上に追加するだけでOK！）
-    // ==========================================
+    // =========================================================================
+    // 📚 1. noteマガジン台帳（将来マガジンが増えたら下のコメントを外すだけでタブが追加されます！）
+    // =========================================================================
+    const NOTE_MAGAZINES = [
+      {
+        id: "vanlife",
+        icon: "🚐",
+        tabLabel: "車中泊レポ",
+        title: "「車中泊って冒険だ！」我が家のリアル車中泊レポ",
+        desc: "家族4人（＋自作ベッドのステップワゴン）で行ったリアルな車中泊体験記まとめ！道の駅・RVパークの辛口★評価、かかった全旅費、子連れならではの失敗談まで赤裸々に綴っています。",
+        url: "https://note.com/yuitumu_app/m/m1f253e5de345",
+        chipColor: "bg-amber-100 text-amber-900 border-amber-200"
+      },
+      {
+        id: "ai_lab",
+        icon: "💻",
+        tabLabel: "AIアプリ研究室",
+        title: "ズボラ主婦の「AIアプリ自作＆活用」研究室",
+        desc: "「めんどくさい！を簡単にしたい」というズボラ心から自作してしまった無料Webアプリ（VANTRIP / TRIPNOTE / TRIP LOGUE / CLIP NOTEなど）の使い方ガイドや開発の裏話をまとめています。",
+        url: "https://note.com/yuitumu_app/m/medda33f9d4be",
+        chipColor: "bg-emerald-100 text-emerald-900 border-emerald-200"
+      }
+      /*
+      // ▼ 今後記事ができたら、/* と *\/ を外してURLを入れるだけで新マガジンが追加されます！
+      ,
+      {
+        id: "diy",
+        icon: "🛠️",
+        tabLabel: "ベッドキットDIY",
+        title: "普段使い×快適！ステップワゴン自作ベッドキットDIY",
+        desc: "普段使いのステップワゴンスパーダに、取り外して自宅収納できるイレクターパイプ製ベッドを自作した3部作の記録です。",
+        url: "https://note.com/yuitumu_app/m/ここにURL",
+        chipColor: "bg-orange-100 text-orange-900 border-orange-200"
+      },
+      {
+        id: "family_trip",
+        icon: "✈️",
+        tabLabel: "家族旅行の記録",
+        title: "娘たちへ残す家族旅行の記録（TRIPNOTE活用）",
+        desc: "子どもが生まれてから行った家族旅行を、自作アプリ『TRIPNOTE』でしおり化して未来の娘たちへ残すシリーズです。",
+        url: "https://note.com/yuitumu_app/m/ここにURL",
+        chipColor: "bg-sky-100 text-sky-900 border-sky-200"
+      },
+      {
+        id: "papa_trip",
+        icon: "🎒",
+        tabLabel: "パパの日本一周旅",
+        title: "若かりしパパの足跡を追え！日本一周野宿の旅",
+        desc: "夫へのインタビュー形式で、若かりし頃の日本一周野宿旅を辿る読み物連載です。",
+        url: "https://note.com/yuitumu_app/m/ここにURL",
+        chipColor: "bg-purple-100 text-purple-900 border-purple-200"
+      }
+      */
+    ];
+
+    // =========================================================================
+    // 📝 2. note記事台帳（新記事ができたらこの一番上に1ブロック追加するだけ！）
+    //   ・magazineId : 上の NOTE_MAGAZINES の id（"vanlife" や "ai_lab" 等）
+    //   ・isNew      : 最新記事に true を付けると、一番上にNEWピックアップ＆NEWバッジが表示されます
+    //   ・isPaid     : 有料記事の場合に true にすると、ゴールドの「👑 有料記事」バッジが表示されます
+    // =========================================================================
     const NOTE_ARTICLES = [
       {
-        title: "「車中泊って冒険だ！」#02 秋の小田原・箱根・鎌倉を満喫する、家族4人の3泊4日車中泊クルーズ🚐✨",
+        magazineId: "vanlife",
+        isNew: true,
+        isPaid: false,
+        title: "「車中泊って旅行じゃない！冒険だ！」#02 秋の小田原・箱根・鎌倉を満喫する、家族4人の3泊4日車中泊クルーズ🚐✨",
         desc: "通行止めもAIコンシェルジュで即回避！わんぱくらんど・吹きガラス・ユネッサン・鎌倉食べ歩きと道の駅辛口評価＆全費用を公開！",
         url: "https://note.com/yuitumu_app/n/n29569cf9f234",
-        img: "note-odawara.jpg",
-        badge: "NEW・車中泊体験記",
-        badgeBg: "bg-orange-600",
+        img: "images/note/note-odawara.jpg",
         dummyBg: "from-[#ffedd5] via-[#fef3c7] to-[#e0f2fe]",
         dummyEmoji: "🍁♨️🍡",
         dummyText: "小田原・箱根・鎌倉 3泊4日<br>家族4人で大冒険クルーズ！"
       },
       {
+        magazineId: "vanlife",
+        isNew: false,
+        isPaid: false,
         title: "「車中泊って冒険だ！！」#01 家族4人で那須・宇都宮へ、大満足の2泊3日車中泊旅🚐✨",
         desc: "道の駅みぶ・ろまんちっく村での仮眠や絶品みんみん餃子、大谷資料館、急遽リスケした八幡山公園まで全公開！",
         url: "https://note.com/yuitumu_app/n/n70df0aa04ba6",
-        img: "note-utsunomiya.jpg",
-        badge: "リアル車中泊体験記",
-        badgeBg: "bg-amber-600",
+        img: "images/note/note-utsunomiya.jpg",
         dummyBg: "from-[#fef3c7] via-[#ffedd5] to-[#dcfce7]",
         dummyEmoji: "🚐🥟💎",
         dummyText: "那須・宇都宮 2泊3日<br>家族4人で総額3.3万円！"
       },
       {
+        magazineId: "ai_lab",
+        isNew: false,
+        isPaid: false,
         title: "最高の車中泊をプランニング！AIが全自動でしおりを作る『VANTRIP』の完全ガイド",
         desc: "ワガママ自由入力の裏技から、前夜発設定、旅先での雨天リスケ機能の使い方まで画面付きで詳しく解説。",
         url: "https://note.com/yuitumu_app/n/n076dad46e9e8",
-        img: "note-vantrip.jpg",
-        badge: "アプリ使い方図鑑",
-        badgeBg: "bg-[#2b4c2b]",
+        img: "images/note/note-vantrip.jpg",
         dummyBg: "from-[#dcfce7] via-[#e0f2fe] to-[#fef9c3]",
         dummyEmoji: "🗺️♨️🤖",
         dummyText: "出発地を入れるだけ！<br>『VANTRIP』完全ガイド"
       },
       {
+        magazineId: "ai_lab",
+        isNew: false,
+        isPaid: false,
         title: "はじめまして！車中泊にドハマりして、『お揃いTシャツ』や『便利アプリ』まで自作しちゃった主婦です🚗✨",
         desc: "車中泊にハマったきっかけや、ホームセンターの木材で作ったフルフラットベッド、アプリ開発の裏話。",
         url: "https://note.com/yuitumu_app/n/n91ad58501d45",
-        img: "note-intro.jpg",
-        badge: "はじめまして＆DIY",
-        badgeBg: "bg-rose-600",
+        img: "images/note/note-intro.jpg",
         dummyBg: "from-[#fce7f3] via-[#fef3c7] to-[#e0e7ff]",
         dummyEmoji: "🚗🔨👕",
         dummyText: "お揃いTシャツ・車内ベッド<br>アプリまで自作した話"
       }
     ];
 
-    function renderNoteArticles() {
-      const grid = document.getElementById('noteArticlesGrid');
-      if (!grid) return;
-      grid.innerHTML = NOTE_ARTICLES.map(art => `
-        <a href="${art.url}" target="_blank" rel="noopener noreferrer" class="studio-card bg-white rounded-2xl border border-[#cde6df] overflow-hidden shadow-2xs flex flex-col justify-between group">
-          <div>
-            <div class="w-full aspect-[4/3] bg-gradient-to-br ${art.dummyBg} relative overflow-hidden flex flex-col items-center justify-center p-4 text-center border-b border-[#e8f2ef]">
-              <img src="${art.img}" alt="${art.title}" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none';">
-              <span class="${art.badgeBg} text-white text-[9px] font-black px-2.5 py-0.5 rounded-full mb-1.5 shadow-2xs">${art.badge}</span>
-              <span class="text-3xl mb-1 group-hover:scale-110 transition">${art.dummyEmoji}</span>
-              <span class="font-serif-jp text-xs font-bold text-[#2c2520]">${art.dummyText}</span>
-            </div>
-            <div class="p-3.5 space-y-1.5">
-              <h4 class="font-bold text-xs sm:text-sm text-[#2c2520] leading-snug line-clamp-2 group-hover:text-[#1e876e] transition">
-                ${art.title}
-              </h4>
-              <p class="text-[11px] text-stone-500 leading-relaxed line-clamp-2">
-                ${art.desc}
-              </p>
-            </div>
-          </div>
-          <div class="px-3.5 pb-3 pt-1 flex items-center justify-between text-[11px] font-black text-[#1e876e]">
-            <span>📖 noteで記事を読む</span><span>➔</span>
-          </div>
-        </a>
-      `).join('');
+    let activeMagazineId = "all";
+    let visibleNoteCount = 4; // 初期表示は4件まで（5件以上になったら「もっと見る」が自動表示）
+
+    function getMagazineById(id) {
+      return NOTE_MAGAZINES.find(m => m.id === id);
     }
 
-    // ==========================================
-    // 🖼️🎬 TRIP LOGUE / CLIP NOTE サンプル画像＆動画ショーケース制御
-    // ==========================================
+    function renderNoteNewPickup() {
+      const box = document.getElementById('noteNewPickupContainer');
+      if (!box) return;
+      const latest = NOTE_ARTICLES.find(a => a.isNew);
+      if (!latest) {
+        box.classList.add('hidden');
+        return;
+      }
+      const mag = getMagazineById(latest.magazineId);
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <a href="${latest.url}" target="_blank" rel="noopener noreferrer" class="studio-card block bg-gradient-to-r from-[#fff8ed] via-white to-[#f0faf7] rounded-2xl p-3.5 sm:p-4 border-2 border-[#f59e0b]/60 shadow-xs group">
+          <div class="flex items-center gap-3 sm:gap-4">
+            <div class="w-24 sm:w-32 aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br ${latest.dummyBg} shrink-0 relative border border-amber-200/80 flex items-center justify-center">
+              <img src="${latest.img}" alt="${latest.title}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none';">
+              <span class="text-2xl">${latest.dummyEmoji}</span>
+              <span class="absolute top-1 left-1 bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full shadow-xs">NEW</span>
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="bg-gradient-to-r from-rose-500 to-orange-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full whitespace-nowrap">✨ 最新記事ピックアップ</span>
+                ${mag ? `<span class="text-[9px] font-bold px-2 py-0.5 rounded-full border ${mag.chipColor} whitespace-nowrap">${mag.icon} ${mag.tabLabel}</span>` : ''}
+              </div>
+              <h4 class="font-bold text-xs sm:text-sm text-[#2c2520] leading-snug line-clamp-2 group-hover:text-[#1e876e] transition jp-phrase">
+                ${latest.title}
+              </h4>
+              <span class="inline-flex items-center gap-1 text-[11px] font-black text-[#d97706]">
+                <span>今すぐ記事を読む</span><span>➔</span>
+              </span>
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
+    function renderNoteMagazineTabs() {
+      const tabsEl = document.getElementById('noteMagazineTabs');
+      if (!tabsEl) return;
+
+      const allCount = NOTE_ARTICLES.length;
+      const isAllActive = activeMagazineId === 'all';
+      let html = `
+        <button type="button" onclick="selectNoteMagazine('all')" class="px-3.5 py-2 rounded-full text-xs font-black transition whitespace-nowrap shrink-0 border ${isAllActive ? 'bg-[#193831] text-white border-[#193831] shadow-xs' : 'bg-white text-[#193831] border-[#b8e3d8] hover:bg-[#f0faf7]'}">
+          📚 すべて (${allCount})
+        </button>
+      `;
+
+      NOTE_MAGAZINES.forEach(mag => {
+        const count = NOTE_ARTICLES.filter(a => a.magazineId === mag.id).length;
+        const active = activeMagazineId === mag.id;
+        html += `
+          <button type="button" onclick="selectNoteMagazine('${mag.id}')" class="px-3.5 py-2 rounded-full text-xs font-black transition whitespace-nowrap shrink-0 border ${active ? 'bg-[#2cb696] text-white border-[#2cb696] shadow-xs' : 'bg-white text-[#193831] border-[#b8e3d8] hover:bg-[#f0faf7]'}">
+            ${mag.icon} ${mag.tabLabel} (${count})
+          </button>
+        `;
+      });
+
+      tabsEl.innerHTML = html;
+    }
+
+    function renderNoteMagazineBanner() {
+      const bannerEl = document.getElementById('noteMagazineBanner');
+      if (!bannerEl) return;
+
+      if (activeMagazineId === 'all') {
+        bannerEl.classList.add('hidden');
+        return;
+      }
+
+      const mag = getMagazineById(activeMagazineId);
+      if (!mag) {
+        bannerEl.classList.add('hidden');
+        return;
+      }
+
+      bannerEl.classList.remove('hidden');
+      bannerEl.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full border ${mag.chipColor} whitespace-nowrap">収録マガジン</span>
+            </div>
+            <h4 class="font-bold text-xs sm:text-sm text-[#193831] leading-snug jp-phrase">${mag.icon} ${mag.title}</h4>
+            <p class="text-[11px] text-stone-600 leading-relaxed jp-phrase">${mag.desc}</p>
+          </div>
+          <a href="${mag.url}" target="_blank" rel="noopener noreferrer" class="bg-[#193831] hover:bg-[#234d44] text-white font-black text-[11px] px-4 py-2.5 rounded-xl text-center shrink-0 shadow-2xs transition whitespace-nowrap">
+            📚 マガジンをnoteで開く ↗
+          </a>
+        </div>
+      `;
+    }
+
+    function renderNoteArticles() {
+      const grid = document.getElementById('noteArticlesGrid');
+      const moreWrap = document.getElementById('noteShowMoreWrap');
+      const moreBtn = document.getElementById('noteShowMoreBtn');
+      if (!grid) return;
+
+      const filtered = activeMagazineId === 'all'
+        ? NOTE_ARTICLES
+        : NOTE_ARTICLES.filter(a => a.magazineId === activeMagazineId);
+
+      const sliceList = filtered.slice(0, visibleNoteCount);
+      const remaining = filtered.length - sliceList.length;
+
+      grid.innerHTML = sliceList.map(art => {
+        const mag = getMagazineById(art.magazineId);
+        const newBadge = art.isNew
+          ? `<span class="bg-rose-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-xs">NEW</span>`
+          : '';
+        const paidBadge = art.isPaid
+          ? `<span class="bg-gradient-to-r from-amber-500 to-yellow-500 text-stone-950 text-[9px] font-black px-2 py-0.5 rounded-full shadow-xs">👑 ${art.paidLabel || '有料記事'}</span>`
+          : '';
+
+        return `
+          <a href="${art.url}" target="_blank" rel="noopener noreferrer" class="studio-card bg-white rounded-2xl border border-[#cde6df] overflow-hidden shadow-2xs flex flex-col justify-between group">
+            <div>
+              <div class="w-full aspect-[4/3] bg-gradient-to-br ${art.dummyBg} relative overflow-hidden flex flex-col items-center justify-center p-4 text-center border-b border-[#e8f2ef]">
+                <img src="${art.img}" alt="${art.title}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none';">
+                
+                <!-- 左上バッジ群（NEW / 有料記事） -->
+                <div class="absolute top-2 left-2 z-10 flex flex-wrap gap-1">
+                  ${newBadge}
+                  ${paidBadge}
+                </div>
+
+                <span class="text-3xl mb-1">${art.dummyEmoji}</span>
+                <span class="font-serif-jp text-xs font-bold text-[#2c2520]">${art.dummyText}</span>
+              </div>
+              <div class="p-3.5 space-y-1.5">
+                ${mag ? `<span class="inline-block text-[9.5px] font-bold px-2 py-0.5 rounded-full border ${mag.chipColor}">${mag.icon} ${mag.tabLabel}</span>` : ''}
+                <h4 class="font-bold text-xs sm:text-sm text-[#2c2520] leading-snug line-clamp-2 group-hover:text-[#1e876e] transition jp-phrase">
+                  ${art.title}
+                </h4>
+                <p class="text-[11px] text-stone-500 leading-relaxed line-clamp-2 jp-phrase">
+                  ${art.desc}
+                </p>
+              </div>
+            </div>
+            <div class="px-3.5 pb-3 pt-1 flex items-center justify-between text-[11px] font-black text-[#1e876e]">
+              <span>📖 noteで記事を読む</span><span>➔</span>
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      if (remaining > 0 && moreWrap && moreBtn) {
+        moreWrap.classList.remove('hidden');
+        moreBtn.innerText = `📂 他の記事をもっと見る（あと${remaining}件）`;
+      } else if (moreWrap) {
+        moreWrap.classList.add('hidden');
+      }
+    }
+
+    function selectNoteMagazine(magId) {
+      activeMagazineId = magId;
+      visibleNoteCount = 4;
+      renderNoteMagazineTabs();
+      renderNoteMagazineBanner();
+      renderNoteArticles();
+    }
+
+    function expandMoreNoteArticles() {
+      visibleNoteCount += 6;
+      renderNoteArticles();
+    }
+
+    // =========================================================================
+    // 🖼️🎬 3. TRIP LOGUE v2.0 ＆ CLIP NOTE v2.1 完成画像（4:5比率）・動画サンプルビューア
+    //   ※ポータル側の images/samples/ を優先表示し、未配置時は各アプリ側の本番画像を自動読込します
+    // =========================================================================
     const SHOWCASE_CONFIG = {
       triplogue: {
         name: "TRIP LOGUE（トリップローグ）",
+        badgeClass: "bg-[#182638] text-[#dfca9f]",
+        btnStyle: "background: linear-gradient(135deg, #182638 0%, #243752 100%);",
         title: "旅のスクラップブック＆スライドショー完成見本",
         appUrl: "https://trip-logue.vercel.app/?openExternalBrowser=1",
-        videoFile: "triplogue-sample.mp4",
+        videoFile: "images/samples/triplogue-sample.mp4",
         images: [
-          { file: "triplogue-sample-1.png", label: "📕 表紙（Cover）", dummyTitle: "宇都宮わくわく車中泊の旅", dummySub: "2026.10.16 - 10.18 / 笑顔弾ける2泊3日", emoji: "🚐" },
-          { file: "triplogue-sample-2.png", label: "📄 P.1（旅の総括＆ルート）", dummyTitle: "家族4人で巡る冒険の記録", dummySub: "ROUTE 12スポット ＆ MEMORIES総括", emoji: "🗺️" },
-          { file: "triplogue-sample-3.png", label: "📸 P.2（チェキ風フォト＆グルメ枠）", dummyTitle: "秘密基地での車中泊と絶品餃子", dummySub: "おもちゃ博物館・ふしぎの船・みんみん餃子", emoji: "🥟" },
-          { file: "triplogue-sample-4.png", label: "📘 背表紙（Epilogue）", dummyTitle: "Every journey begins with a single step", dummySub: "また家族で次の冒険へ出かけよう！", emoji: "🕊️" }
+          { file: "images/samples/triplogue-sample-1.png", fallbackUrl: "https://trip-logue.vercel.app/images/triplogue-sample-1.png", label: "📕 表紙（Cover）", dummyTitle: "秋の小田原・箱根・鎌倉 車中泊旅", dummySub: "水彩・紅葉テーマのおしゃれな表紙", emoji: "🚐" },
+          { file: "images/samples/triplogue-sample-2.png", fallbackUrl: "https://trip-logue.vercel.app/images/triplogue-sample-2.png", label: "📄 P.1（旅の総括＆ルート）", dummyTitle: "家族4人で巡る冒険の記録", dummySub: "ROUTE ＆ MEMORIES総括", emoji: "🗺️" },
+          { file: "images/samples/triplogue-sample-3.png", fallbackUrl: "https://trip-logue.vercel.app/images/triplogue-sample-3.png", label: "📸 P.2（チェキ風フォト＆メモ）", dummyTitle: "写真と10秒動画で思い出を整理", dummySub: "Instagram最適な4:5高画質PNG出力", emoji: "🍁" },
+          { file: "images/samples/triplogue-sample-4.png", fallbackUrl: "https://trip-logue.vercel.app/images/triplogue-sample-4.png", label: "📘 背表紙（Epilogue）", dummyTitle: "Every journey begins with a single step", dummySub: "丸枠フォト＆あとがきメッセージ", emoji: "🕊️" }
         ]
       },
       clipnote: {
         name: "CLIP NOTE（クリップノート）",
+        badgeClass: "bg-[#ff5e84] text-white",
+        btnStyle: "background: linear-gradient(135deg, #ff5e84 0%, #f43f5e 100%);",
         title: "日常・趣味のスクラップ＆スライドショー完成見本",
         appUrl: "https://clip-note-hazel.vercel.app/?openExternalBrowser=1",
-        videoFile: "clipnote-sample.mp4",
+        videoFile: "images/samples/clipnote-sample.mp4",
         images: [
-          { file: "clipnote-sample-1.png", label: "📕 表紙（Cover）", dummyTitle: "5歳と7歳の娘と読む絵本図鑑", dummySub: "心が育つお気に入り絵本コレクション", emoji: "📚" },
-          { file: "clipnote-sample-2.png", label: "📄 P.1（リスト＆総括レビュー）", dummyTitle: "寝る前の読み聞かせベストセレクション", dummySub: "TITLE LIST ＆ ママ目線のIMPRESSION", emoji: "✨" },
-          { file: "clipnote-sample-3.png", label: "📸 P.2（★5評価バッジ＆名言枠）", dummyTitle: "姉妹で夢中になった名作たち", dummySub: "👑BEST・⭐⭐⭐⭐⭐評価バッジ付きレビュー", emoji: "👑" },
-          { file: "clipnote-sample-4.png", label: "📘 背表紙（Epilogue）", dummyTitle: "Collect moments, not things", dummySub: "親子の温かい読書の時間をこれからも大切に", emoji: "💐" }
+          { file: "images/samples/clipnote-sample-1.png", fallbackUrl: "https://clip-note-hazel.vercel.app/images/clipnote-sample-1.png", label: "📕 表紙（Cover）", dummyTitle: "お気に入りカフェ＆暮らしのクリップ", dummySub: "9ジャンル対応のときめく表紙", emoji: "☕" },
+          { file: "images/samples/clipnote-sample-2.png", fallbackUrl: "https://clip-note-hazel.vercel.app/images/clipnote-sample-2.png", label: "📄 P.1（リスト＆総括レビュー）", dummyTitle: "メニューリスト＆感想まとめ", dummySub: "見出し文字も自由にカスタマイズ", emoji: "✨" },
+          { file: "images/samples/clipnote-sample-3.png", fallbackUrl: "https://clip-note-hazel.vercel.app/images/clipnote-sample-3.png", label: "📸 P.2（★5評価バッジ＆メモ枠）", dummyTitle: "イチオシ＆星評価付きクリップ", dummySub: "👑BEST・⭐⭐⭐⭐⭐バッジ対応", emoji: "👑" },
+          { file: "images/samples/clipnote-sample-4.png", fallbackUrl: "https://clip-note-hazel.vercel.app/images/clipnote-sample-4.png", label: "📘 背表紙（Epilogue）", dummyTitle: "Collect moments, not things", dummySub: "丸枠フォト＆あとがきメッセージ", emoji: "💐" }
         ]
       }
     };
+
+    function handleShowcaseImgError(imgEl, fallbackUrl) {
+      if (!imgEl.dataset.triedFallback && fallbackUrl) {
+        imgEl.dataset.triedFallback = "1";
+        imgEl.src = fallbackUrl;
+      } else {
+        imgEl.style.display = 'none';
+        if (imgEl.nextElementSibling) imgEl.nextElementSibling.classList.remove('hidden');
+      }
+    }
 
     function openSampleShowcase(appKey, initialTab = 'images') {
       const cfg = SHOWCASE_CONFIG[appKey];
       if (!cfg) return;
 
-      document.getElementById('showcaseAppBadge').innerText = cfg.name;
+      const badge = document.getElementById('showcaseAppBadge');
+      badge.innerText = cfg.name;
+      badge.className = `text-[10px] font-bold px-2.5 py-0.5 rounded-full inline-block ${cfg.badgeClass}`;
       document.getElementById('showcaseTitle').innerText = cfg.title;
-      document.getElementById('showcaseOpenAppBtn').href = cfg.appUrl;
+
+      const openBtn = document.getElementById('showcaseOpenAppBtn');
+      openBtn.href = cfg.appUrl;
+      openBtn.setAttribute('style', cfg.btnStyle);
 
       const slider = document.getElementById('showcaseImageSlider');
       slider.innerHTML = cfg.images.map(item => `
         <div class="snap-center shrink-0 w-60 sm:w-64 bg-white rounded-2xl p-2.5 border border-[#dcd0c0] shadow-xs flex flex-col justify-between space-y-2">
-          <span class="text-[10px] font-black text-[#8c5a3c] bg-amber-50 px-2 py-0.5 rounded-full text-center">${item.label}</span>
-          <div class="w-full aspect-[500/707] bg-[#f3ece2] rounded-xl overflow-hidden border border-stone-200 relative flex items-center justify-center">
-            <img src="${item.file}" alt="${item.label}" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+          <span class="text-[10px] font-black text-[#4a3b32] bg-[#f5efe6] px-2 py-0.5 rounded-full text-center">${item.label}</span>
+          <div class="w-full aspect-[4/5] bg-[#f3ece2] rounded-xl overflow-hidden border border-stone-200 relative flex items-center justify-center">
+            <img src="${item.file}" alt="${item.label}" class="w-full h-full object-contain" onerror="handleShowcaseImgError(this, '${item.fallbackUrl}')">
             <div class="hidden w-full h-full p-4 flex flex-col items-center justify-between text-center bg-gradient-to-b from-[#faf6f0] to-[#efe2d2]">
               <span class="text-[9px] font-en tracking-widest text-stone-400 uppercase">SAMPLE PREVIEW</span>
               <div class="my-auto space-y-2">
                 <div class="w-16 h-16 rounded-2xl bg-white shadow-xs border border-stone-200 flex items-center justify-center text-3xl mx-auto">${item.emoji}</div>
-                <div class="font-serif-jp font-bold text-xs text-[#2c221e] leading-snug">${item.dummyTitle}</div>
-                <p class="text-[10px] text-stone-600 leading-relaxed">${item.dummySub}</p>
+                <div class="font-serif-jp font-bold text-xs text-[#2c221e] leading-snug jp-phrase">${item.dummyTitle}</div>
+                <p class="text-[10px] text-stone-600 leading-relaxed jp-phrase">${item.dummySub}</p>
               </div>
               <span class="text-[8px] text-stone-400 font-mono">${item.file}</span>
             </div>
@@ -991,7 +1237,7 @@
       const vidPlayer = document.getElementById('showcaseVideoPlayer');
       const vidFallback = document.getElementById('showcaseVideoFallback');
       const vidHint = document.getElementById('showcaseVideoFileHint');
-      vidHint.innerText = `※ GitHubに ${cfg.videoFile} をアップするとここで再生されます`;
+      vidHint.innerText = `※ ${cfg.videoFile} を配置するとここで再生されます`;
 
       vidPlayer.classList.remove('hidden');
       vidFallback.classList.add('hidden');
@@ -1015,16 +1261,16 @@
       if (tab === 'video') {
         imgBox.classList.add('hidden');
         vidBox.classList.remove('hidden');
-        btnVid.className = 'py-2 rounded-xl text-xs font-black bg-white text-[#2c2520] shadow-2xs transition';
-        btnImg.className = 'py-2 rounded-xl text-xs font-bold text-stone-600 hover:text-[#2c2520] transition';
+        btnVid.className = 'py-2 rounded-xl text-xs font-black bg-white text-[#2c2520] shadow-2xs transition whitespace-nowrap';
+        btnImg.className = 'py-2 rounded-xl text-xs font-bold text-stone-600 hover:text-[#2c2520] transition whitespace-nowrap';
         if (vidPlayer && !vidPlayer.classList.contains('hidden')) {
           vidPlayer.play().catch(() => {});
         }
       } else {
         vidBox.classList.add('hidden');
         imgBox.classList.remove('hidden');
-        btnImg.className = 'py-2 rounded-xl text-xs font-black bg-white text-[#2c2520] shadow-2xs transition';
-        btnVid.className = 'py-2 rounded-xl text-xs font-bold text-stone-600 hover:text-[#2c2520] transition';
+        btnImg.className = 'py-2 rounded-xl text-xs font-black bg-white text-[#2c2520] shadow-2xs transition whitespace-nowrap';
+        btnVid.className = 'py-2 rounded-xl text-xs font-bold text-stone-600 hover:text-[#2c2520] transition whitespace-nowrap';
         if (vidPlayer) vidPlayer.pause();
       }
     }
@@ -1035,9 +1281,15 @@
       document.getElementById('sampleShowcaseModal').classList.add('hidden');
     }
 
-    // 初期描画＆アプリ内ブラウザ検知
+    // =========================================================================
+    // 🌟 4. 初期描画 ＆ 共有・ホーム追加ガイド
+    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      renderNoteNewPickup();
+      renderNoteMagazineTabs();
+      renderNoteMagazineBanner();
       renderNoteArticles();
+
       const ua = navigator.userAgent || '';
       if (/Instagram|Line|FBAN|FBAV|Twitter/i.test(ua)) {
         document.getElementById('inAppBrowserNotice')?.classList.remove('hidden');
