@@ -674,9 +674,26 @@
           リアルな車中泊レポや子連れお出かけスポット完全攻略、自作AIアプリの活用・開発話を発信中。会員登録なしで安全にお読みいただけます✨
         </p>
 
-        <a href="https://note.com/yuitumu_app" target="_blank" rel="noopener noreferrer" class="block w-full bg-[#41C9B4] hover:bg-[#34b39f] active:scale-[0.99] text-white font-black text-xs sm:text-sm py-2.5 px-4 rounded-xl text-center shadow-xs transition whitespace-nowrap">
+       <a href="https://note.com/yuitumu_app" target="_blank" rel="noopener noreferrer" class="block w-full bg-[#41C9B4] hover:bg-[#34b39f] active:scale-[0.99] text-white font-black text-xs sm:text-sm py-2.5 px-4 rounded-xl text-center shadow-xs transition whitespace-nowrap">
           📝 noteトップページ・フォローはこちら ↗
         </a>
+
+        <!-- 🔰 自己紹介・総合案内ミニカード -->
+        <div class="pt-2 border-t border-dashed border-[#cde6df]">
+          <a href="https://note.com/yuitumu_app/n/n91ad58501d45" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 bg-[#f4fbf9] hover:bg-[#e8f7f3] active:scale-[0.99] p-2 rounded-xl border border-[#cde6df] transition group">
+            <div class="w-24 sm:w-28 aspect-[16/9] rounded-lg overflow-hidden bg-gradient-to-br from-[#fce7f3] via-[#fef3c7] to-[#e0e7ff] shrink-0 relative border border-[#cde6df] flex items-center justify-center">
+              <img src="images/note/note-intro.jpg" alt="ゆいつむ工房・総合案内" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none';">
+              <span class="text-sm">🚗✨</span>
+            </div>
+            <div class="min-w-0 flex-1 space-y-0.5 text-left">
+              <span class="text-[9px] sm:text-[10px] font-black text-[#1e876e] tracking-tight block leading-tight">🔰 はじめての方・自己紹介はこちら</span>
+              <p class="text-[11px] sm:text-xs font-bold text-[#2c2520] leading-snug group-hover:text-[#1e876e] transition jp-phrase">
+                車中泊×DIY×アプリ自作の原点＆ゆいつむ工房の総合案内
+              </p>
+            </div>
+            <span class="text-xs font-black text-[#1e876e] shrink-0 pr-0.5 group-hover:translate-x-0.5 transition">↗</span>
+          </a>
+        </div>
       </div>
 
       <!-- ② ✨ NEW 最新記事ピックアップ枠（16:9サムネ＆NEW被りゼロ） -->
@@ -982,7 +999,7 @@
         icon: "💻",
         tabLabel: "AIアプリ研究室",
         title: "ズボラ主婦の「AIアプリ自作＆活用」研究室",
-        desc: "「めんどくさいを簡単に」という思いから自作した無料Webアプリの使い方ガイドや開発の裏話をまとめています。",
+        desc: "「めんどくさい！」から生まれた自作無料アプリ（VANTRIP / TRIPNOTE / TRIP LOGUE / CLIP NOTE）の使い方ガイドや、コード知識ゼロの主婦がGeminiと歩んだ開発の記録をまとめています。これから「専門用語なし・維持費0円で自分のホームページやWebアプリを作って世界公開する実践ガイド」も順次追加していきます💻✨",
         url: "https://note.com/yuitumu_app/m/medda33f9d4be",
         img: "images/note/mag-ai-lab.jpg",
         chipColor: "bg-emerald-100 text-emerald-900 border-emerald-200"
@@ -1028,8 +1045,20 @@
     // =========================================================================
     const NOTE_ARTICLES = [
       {
-        magazineId: "vanlife",
+        magazineId: "ai_lab",
         isNew: true,
+        isPaid: false,
+        title: "コード知識ゼロの主婦がGeminiで車中泊アプリを自作🚐✨AIがくれたのは便利さじゃなく「家族の冒険」と娘の笑顔",
+        desc: "プログラミング知識ゼロのパート主婦が、Geminiと相談しながら夫婦で車中泊ベッドをDIYし、4つの無料アプリと公式サイトを自作するまでの半年間！通行止めのピンチを救った自作アプリと、小2長女の「車中泊って冒険だね！」が生まれるまでの実録エッセイです。",
+        url: "https://note.com/yuitumu_app/n/nf791b26f3c0b",
+        img: "images/note/note-ai-2026.jpg",
+        dummyBg: "from-[#e0e7ff] via-[#fef3c7] to-[#dcfce7]",
+        dummyEmoji: "🚐💻✨",
+        dummyText: "Geminiで車中泊アプリを自作"
+      },
+      {
+        magazineId: "vanlife",
+        isNew: false,
         isPaid: false,
         title: "「車中泊って冒険だ！」#03 子連れ伊豆3泊4日！三島スカイウォーク・グランイルミ・シャボテン公園＆泥パック温泉まで遊び尽くす家族旅🚐✨",
         desc: "家族4人で伊豆を遊び尽くした3泊4日車中泊旅！強風の三島スカイウォーク、泥パック温泉、夜の遊園地グランイルミ、動物ゼロ距離体験に極楽湯1,000円車中泊まで、辛口★通信簿とリアル全費用80,967円を大公開！",
@@ -1098,18 +1127,6 @@
         dummyBg: "from-[#dcfce7] via-[#e0f2fe] to-[#fef9c3]",
         dummyEmoji: "🗺️♨️🤖",
         dummyText: "『VANTRIP』完全ガイド"
-      },
-      {
-        magazineId: "ai_lab",
-        isNew: false,
-        isPaid: false,
-        title: "はじめまして！車中泊にドハマりして、『お揃いTシャツ』や『4つの便利アプリ』まで自作しちゃった主婦です🚗✨【ゆいつむ工房・総合案内】",
-        desc: "パート主婦が家族4人で車中泊にハマり、お揃いTシャツ・車内ベッドDIY・無料Webアプリ4つまで自作した原点ストーリー＆ゆいつむ工房の総合案内！稼働中3マガジンや今後公開予定のDIY・AIアプリ開発・絵本づくりまで一気にわかる入口記事です。",
-        url: "https://note.com/yuitumu_app/n/n91ad58501d45",
-        img: "images/note/note-intro.jpg",
-        dummyBg: "from-[#fce7f3] via-[#fef3c7] to-[#e0e7ff]",
-        dummyEmoji: "🚗🔨👕",
-        dummyText: "ゆいつむ工房・総合案内"
       }
     ];
 
